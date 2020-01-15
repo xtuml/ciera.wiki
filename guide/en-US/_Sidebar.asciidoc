@@ -1,6 +1,7 @@
 .Contents
 link:Home[Home] +
 link:Guide[User Guide] +
+{nbsp}{nbsp} link:Jump_Start[Jump Start] +
 {nbsp}{nbsp} link:Features[Features] +
 {nbsp}{nbsp} link:Restrictions_Limitations[Restrictions/Limitations] +
 {nbsp}{nbsp} link:Marking[Marking] +
@@ -8,3 +9,4 @@ link:Guide[User Guide] +
 {nbsp}{nbsp} link:Persistence[Persistence] +
 {nbsp}{nbsp} link:Templating[Templating] +
 {nbsp}{nbsp} link:Experimental[Experimental Features] +
+link:Coverage[Coverage Analysis] +
