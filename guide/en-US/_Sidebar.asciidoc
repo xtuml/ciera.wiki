@@ -9,4 +9,3 @@ link:Guide[User Guide] +
 {nbsp}{nbsp} link:Persistence[Persistence] +
 {nbsp}{nbsp} link:Templating[Templating] +
 {nbsp}{nbsp} link:Experimental[Experimental Features] +
-link:Coverage[Coverage Analysis] +

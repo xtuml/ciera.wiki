@@ -1,13 +1,16 @@
-TODO
+=== Welcome to the Ciera project!
 
-link:Guide[User Guide]
+The link:Guide[User Guide] is a good place to start to see examples and learn
+more about how to use Ciera.
 
-Table of contents
+The link:Engineering_Documentation[Engineering Documentation] has more
+technical topics about the development of the project.
 
-- Features
-- Restrictions/Limitations
-- Marking
-- Build
-- Persistence
-- Templating
-- Experimental features
+=== How to build and distribute the user guide
+
+ git clone https://github.com/xtuml/ciera.wiki
+ cd ciera.wiki
+ mvn package
+
+The above commands will produce a PDF of the user guide:
+`target/docbook/publish/en-US/pdf/Ciera User Guide.pdf`
