@@ -6,6 +6,9 @@ more about how to use Ciera.
 The link:Engineering_Documentation[Engineering Documentation] has more
 technical topics about the development of the project.
 
+See the latest runtime
+link:https://xtuml.github.io/ciera/apidocs/latest/runtime/[API docs].
+
 === How to build and distribute the user guide
 
  git clone https://github.com/xtuml/ciera.wiki

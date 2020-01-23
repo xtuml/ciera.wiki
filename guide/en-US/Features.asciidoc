@@ -61,7 +61,7 @@ interface details.
 A user can write a new Java class that implements the `IPort` interface and
 specify this class as the base for a generated port. In this scheme, the
 transport mechanism can be baked directly into the port itself with no need for
-overriding generated code with a handwritten class. This mechanism is much
+overriding generated code with a hand written class. This mechanism is much
 cleaner, but much more involved. This method would be suggested if a particular
 transport mechanism is expected to be widely used throughout the model (and not
 just a single case as in the GPS GUI example).
@@ -134,20 +134,120 @@ allows output code to be diffable without explicit sorting in the application.
 Ciera allows users to mark an attribute on a class to be the default sort key.
 Details on how to mark this can be found [TODO].
 
+Ciera also provides more complex sorting with the `SORT` external entity. See
+<<Ciera specific utilities>> for more information.
+
 CAUTION: If a sort key is marked, every selection of the marked class will be
 sorted. Consider how this may effect application performance.
 
-* Simulated time
-* Integration with hand written Java
-* Built-in utilities
-  * xtUML standard bridges
-    * LOG
-    * STRING
-    * TIM
-  * Command line parsing (CMD)
-  * Math functions (MATH)
-  * String manipulation (STRING)
-  * Sorted selections (SORT)
-* Persistence
-* Templating
+=== Simulated time
+
+Ciera supports executing models in simulated time. In simulated time, after
+initialization, this system clock is advanced to the expected generation time of
+the next delayed event. This event is generated and the system is allowed to run
+until no more events are waiting. The system clock is once again advanced to the
+next delayed event and so on.
+
+Simulated time allows applications to be tested without waiting for real time
+events, while maintaining timing guarantees.
+
+The details on how to mark a system to use simulated time can be found at
+[TODO].
+
+=== Integration with hand written Java
+
+Ciera provides the ability to integrate with external libaries or legacy code
+with hand written Java.
+
+==== Basic principle
+
+Ciera allows any generated Java file to be overridden by a handwritten
+implementation by placing a file with the identical path in the source folder.
+
+For example, the default output location for a Maven based Ciera build is
+`target/generated-sources/java` and the default source folder is
+`src/main/java`. A generated Java class `FooBar` located at
+`target/generated-sources/java/foo/bar/FooBar.java` could be replaced by
+installing a hand written class at `src/main/java/foo/bar/FooBar.java`. In this
+case, the original generated class will be renamed to `FooBar.java.orig` and the
+hand written class will be compiled into the binary package by the Java
+compiler.
+
+==== External Entities
+
+Although any file can be overridden by a hand written implementation, it is not
+recommended since generated changes need to be merged in any time the model
+changes. External entities provide a clean interface to external code. Simply
+generate the empty EE once, copy the skeleton class into the source folder and
+fill in the implementation.
+
+==== Running a Ciera model
+
+Ciera generates an "Application" class for every system deployment. This class
+contains a "main" method and can be used as the entry point for the application,
+however, it can also be imported and launched by a different hand written class
+that serves as the entry point for the application. The name of this class can
+be specified by a mark. See [TODO] for more detail.
+
+==== Running a Ciera model in a subordinate thread.
+
+It is also possible to run an entire Ciera model in its own thread. This can be
+useful when working with legacy code where the xtUML model is only a part of a
+larger application.
+
+This may look something like the following:
+
+ IApplication app = new ExampleApplication();
+ app.setup(args, logger);
+ app.initialize();
+ Thread t = new Thread(app);
+ t.start();
+
+Then to send a message to a port of a modeled component:
+
+ app.Component1().getRunContext().execute(new ReceivedMessageTask() {
+      @Override
+      public void run() throws XtumlException {
+          app.Component1().Port1().message(param1, param2);
+      }
+ });
+
+It is required to execute the port message in this way to ensure that any
+modeled code is running in the context of the component's thread (to avoid data
+synchronization issues).
+
+Arbitrary code can be run in the context of a modeled component the following
+way:
+
+ app.Component1().getRunContext().execute(new GenericExecutionTask() {
+     @Override
+     public void run() throws XtumlException {
+         // arbitrary code here
+         // ...
+     }
+ });
+
+=== Built-in utilities
+
+Ciera provides default implementations for useful external entities
+
+==== xtUML standard bridges
+
+Ciera provides a standard implementation for the following EEs built into xtUML.
+
+- Architecture (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/ARCH[ARCH])
+- Logging (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/LOG[LOG])
+- Time (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/TIM[TIM])
+
+Ciera does not implement the "State Save" external entity.
+
+==== Ciera specific utilities
+
+Ciera provides implementations for the following additional utilities. Detailed
+usage and descriptions can be found in the API docs for each utility.
+
+- Math library (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/MATH[MATH])
+- String library (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/STRING[STRING])
+- Command line parsing (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/CMD[CMD])
+- Selection sorting (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/SORT[SORT])
 
