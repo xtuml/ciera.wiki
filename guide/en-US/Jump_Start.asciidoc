@@ -34,6 +34,25 @@ On macOS:
  wget https://s3.amazonaws.com/xtuml-releases/nightly-build/org.xtuml.bp.product-macosx.cocoa.x86_64.zip
  unzip https://s3.amazonaws.com/xtuml-releases/nightly-build/org.xtuml.bp.product-macosx.cocoa.x86_64.zip
 
+=== Download the Ciera runtime library
+
+NOTE: This step is not necessary if you have build a Ciera project before
+(including the examples). It simply downloads the runtime library (including
+modeled artifacts).
+
+In a terminal window:
+
+ mvn -DgroupId=io.ciera -DartifactId=runtime -Dversion=1.1.11 dependency:get
+
 === Creating an xtUML project
 
-. Open BridgePoint and create a new xtUML project
+. Open BridgePoint and create a new xtUML project. Call the project
+"MyCieraProject"
+. Create a new package, component, package, and function in the project. Name
+them "system", "test", "functions", and "foo" respectively. Your tree should now
+look something like this:
++
+image::images/jump_start_tree.png[Project Tree]
++
+. Enable inter-project references. Right click on project > Properties > xtUML
+Project > Inter-project References.
