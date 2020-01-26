@@ -176,4 +176,4 @@ runtime project and click "Finish".
 
 You've built and run your first Ciera project.
 
-< | link:Features[next] >
+< | link:Features[next: Features] >
