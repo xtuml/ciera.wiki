@@ -24,7 +24,7 @@ package. Any types, EEs, or other elements required by the system must be
 imported into the component using a package reference. See more about package
 references in [TODO].
 
-==== JSON serialize message passing
+==== JSON serialized message passing
 
 Ciera was designed with deploying components across networks in mind. For this
 reason, the message passing mechanism between components comes with builtin
@@ -229,7 +229,16 @@ way:
 
 === Built-in utilities
 
-Ciera provides default implementations for useful external entities
+Ciera provides default implementations for useful external entities. Unlike
+other model compilers, with Ciera, it is _not_ supported or recommended to
+overwrite the built in external entities with hand written implementations
+(although this feature may be supported in the future). If a user would like to
+write a custom implementation of these external entities, a completely new EE
+with unique key letters should be created to do so.
+
+The built-in EEs are included in the Ciera runtime library, so they should _not_
+be added to individual projects. Read more about this in the link:Build[Build]
+section.
 
 ==== xtUML standard bridges
 

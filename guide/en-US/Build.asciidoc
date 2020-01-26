@@ -2,3 +2,19 @@ Build
 -----
 
 TODO
+
+
+Snapshot repo (nightly build)
+
+<repositories>
+  <repository>
+    <id>snapshot-repo</id>
+    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+    <releases>
+      <enabled>false</enabled>
+    </releases>
+    <snapshots>
+      <enabled>true</enabled>
+    </snapshots>
+  </repository>
+</repositories>
