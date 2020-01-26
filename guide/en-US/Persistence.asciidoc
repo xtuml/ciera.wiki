@@ -2,3 +2,8 @@ Persistence
 -----------
 
 TODO
+
+ Component,InstanceLoading
+ *,NonPersistentInstanceIds
+ Attribute,NonPersistent
+ Model Class,NonPersistent

@@ -2,3 +2,5 @@ Templating
 ----------
 
 TODO
+    
+ *,TemplateDir

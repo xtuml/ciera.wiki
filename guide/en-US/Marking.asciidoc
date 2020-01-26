@@ -73,8 +73,8 @@ can be configured as the global sort comparator. For any selection, if the class
 has an attribute by that name, it will be used to sort the result set in
 ascending order. This is mostly useful for model compilers when you want
 elements to have a consistent order on each code generation. Ciera itself uses
-this feature to support all named elements by the attribute "name". Configure as
-follows:
+this feature to support all named elements by the attribute "name". Add the
+following to your `application.mark` file:
 
  *,SortComparator,*,<attribute_getter>
 
@@ -86,22 +86,125 @@ attribute. Note that this mark can configure to be any method on the generated
 classes -- it could be configured to sort based on the return value of an
 instance operation.
 
- *,SortComparator
- Component,EnableSimulatedTime
- Component,InitFunction
- Component,Version
- Model Class,Exclude
- Association,Exclude
- Model Class,UseKeyLettersForName
- Port,BaseClass
+=== Simulated time
 
- Component,InstanceLoading
- *,NonPersistentInstanceIds
- Attribute,NonPersistent
- Model Class,NonPersistent
+Ciera supports simulated time. For more detail about how simulated time affects
+application behavior, see link:Features#simulated-time[here]. To enable
+simulated time for a component, add the following to your `application.mark`
+file:
 
- *,TemplateDir
+ <component_name>,EnableSimulatedTime,Component,true
 
- *,AsyncApplication
- Port,HttpEndpoint
+ ex:
+ components::MicrowaveOven,EnableSimulatedTime,Component,true
 
+where `<component_name>` is the double colon delimited path to the xtUML
+component (not including the project name).
+
+WARNING: although this is a per component feature, Ciera does not yet support
+separate tasks for individual components. Therefore, if any component in a
+system is marked with simulated time, they will all operate in simulated time.
+
+=== Initialization function
+
+Components can be marked with exactly one initialization function that will
+execute after the system is set up, but before any events, messages, or timers
+are handled. This is typically used to "kickstart" an application, however
+components do not necessarily need one if they are designed without any instance
+population setup needed or are configured at the time of the first external
+stimulus. To mark an initialization function, add the following to your
+`application.mark` file:
+
+ <component_name>,InitFunction,Component,<function_name>
+
+ ex:
+ components::MicrowaveOven,InitFunction,Component,init
+
+where `<component_name>` is the double colon delimited path to the xtUML
+component (not including the project name), and `<function_name>` is the name of
+the xtUML domain function. The function name must be unique within the component
+-- Ciera does not support domain functions with identical names even in
+different packages.
+
+=== Component version
+
+Ciera provides a default scheme for versioning generated components when using
+the Maven build plugin, however the version identifier can be overridden. To
+configure a custom version identifier, add the following to your
+`application.mark` file:
+
+ <component_name>,Version,Component,<version>
+
+ ex:
+ components::MicrowaveOven,InitFunction,Component,v1.0-pre-release
+
+where `<component_name>` is the double colon delimited path to the xtUML
+component (not including the project name), and `<version>` is the custom
+version identifier.
+
+NOTE: Ciera will still include a generated timestamp with the version, even if
+the main version identifier is overridden
+
+=== Element exclusions
+
+Ciera allows unused model elements (classes and associations) to be marked for
+exclusion. This can be useful if you are including a subsystem from another
+project as a package reference and are not using part of the model. See
+link:Features#exclusions[here] to read about the behavior and limitations of
+this feature. To configure exclusions, add the following to your
+`application.mark` file:
+
+ <path>,Exclude,Model Class,true
+ <path>,Exclude,Association,true
+
+ ex:
+ ooaofooa::Domain::Enumerator,Exclude,Model Class,true
+ ooaofooa::Domain::R20,Exclude,Association,true
+
+where `<path>` is the double colon delimited path to the xtUML class or
+association (not including the project name).
+
+=== Key letters for generated class name
+
+Ciera uses the modeled class name to generate the Java class name for each
+generated class. Spaces are removed and the first letter of each word is
+capitalized. If a class name is not suitable (e.g. it would clash with a Java
+reserved name), the key letters can be used as the generated class name. To
+confiugre a class to use the key letters as the name, add the following to your
+`application.mark` file:
+
+ <path>,UseKeyLettersForName,Model Class,true
+
+ ex:
+ architecture::statement::Break,UseKeyLettersForName,Model Class,true
+
+where `<path>` is the double colon delimited path to the xtUML class (not
+including the project name).
+
+=== Port implementation class
+
+Ciera allows users to provide their own implementations for ports. See
+link:Features#custom-iport-implementation[here] to read about the behavior and
+limitations of this feature. To configure exclusions, add the following to your
+`application.mark` file:
+
+ <path>,BaseClass,Port,<class_name>
+
+ ex:
+ Tracking::Tracking::UI,BaseClass,Port,HttpPort
+
+where `<path>` is the double colon delimited path to the xtUML port (not
+including the project name), and `<class_name>` is the name of the base class
+for generated ports.
+
+WARNING: The marked base class must either be a fully qualified class name or it
+must be defined in the same package into which the port will be generated.
+
+=== Other marks
+
+Marks specifically related to instance loading, templating, and experimental
+features will be covered in link:Persistence[Persistence],
+link:Templating[Templating], and link:Experimental[Experimental Features]
+respectively.
+
+< link:Restrictions_Limitations[next: Restrictions/Limitations] | link:Build[next: Build] >
