@@ -56,3 +56,124 @@ image::images/jump_start_tree.png[Project Tree]
 +
 . Enable inter-project references. Right click on project > Properties > xtUML
 Project > Inter-project References.
+. Import the Ciera runtime library. Import > General > Existing Projects into
+Workspace. Tick the "Select archive file" and navigate to
+`~/.m2/repository/io/ciera/runtime/1.1.11/runtime-1.1.11.jar`. Select the
+runtime project and click "Finish".
+. Open the "foo" function and enter the following code:
++
+ LOG::LogInfo(message:"Hello, World!");
+ control stop;
+
+=== Setting up the Maven build
+
+. Navigate to the Eclipse project location
+. Create a director called `gen/`
+. Create a file called `gen/features.mark` with the following contents:
++
+ *,ApplicationName
+ *,ApplicationPackage
+ *,AsyncApplication
+ *,NonPersistentInstanceIds
+ *,RootPackage
+ *,SortComparator
+ *,TemplateDir
+ Association,Exclude
+ Attribute,NonPersistent
+ Component,EnableSimulatedTime
+ Component,InitFunction
+ Component,InstanceLoading
+ Component,Version
+ Model Class,Exclude
+ Model Class,NonPersistent
+ Model Class,UseKeyLettersForName
+ Package,DoNotSerialize
+ Port,BaseClass
+ Port,HttpEndpoint
++
+. Create a file called `gen/application.mark` with the following contents:
++
+ *,RootPackage,*,MyCieraProject::system
+ system::test,InitFunction,Component,foo
++
+. Create a file called `pom.xml` with the following contents:
++
+ <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+   <modelVersion>4.0.0</modelVersion>
+   <groupId>io.ciera</groupId>
+   <artifactId>MyCieraProject</artifactId>
+   <packaging>jar</packaging>
+   <version>1.0.0-SNAPSHOT</version>
+   <properties>
+     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+     <maven.compiler.source>1.8</maven.compiler.source>
+     <maven.compiler.target>1.8</maven.compiler.target>
+   </properties>
+   <dependencies>
+     <dependency>
+       <groupId>io.ciera</groupId>
+       <artifactId>runtime</artifactId>
+       <version>1.1.11</version>
+     </dependency>
+   </dependencies>
+   <build>
+     <plugins>
+       <plugin>
+         <groupId>io.ciera</groupId>
+         <artifactId>ciera-maven-plugin</artifactId>
+         <version>1.1.11</version>
+         <executions>
+           <execution>
+             <id>pre-build</id>
+             <goals>
+               <goal>pyxtuml-pre-build</goal>
+             </goals>
+           </execution>
+           <execution>
+             <id>ciera-core</id>
+             <goals>
+               <goal>core</goal>
+             </goals>
+           </execution>
+         </executions>
+       </plugin>
+     </plugins>
+     <resources>
+       <resource>
+         <directory>${project.basedir}</directory>
+         <filtering>true</filtering>
+         <includes>
+           <include>models/**/*.xtuml</include>
+           <include>.project</include>
+         </includes>
+       </resource>
+       <resource>
+         <directory>${project.build.directory}/generated-sources/java</directory>
+         <filtering>true</filtering>
+         <includes>
+           <include>**/*.properties</include>
+         </includes>
+       </resource>
+     </resources>
+   </build>
+ </project>
+
+=== Building the project
+
+. In the project directory:
++
+ mvn install
+
+=== Running the project
+
+. In a terminal:
++
+ java -cp $HOME/.m2/repository/io/ciera/runtime/1.1.11/runtime-1.1.11.jar:$HOME/.m2/repository/io/ciera/MyCieraProject/1.0.0-SNAPSHOT/MyCieraProject-1.0.0-SNAPSHOT.jar mycieraproject.MyCieraProjectApplication
+
+
+=== Congrats!
+
+You've built and run your first Ciera project.
+
+< | link:Features[next] >
