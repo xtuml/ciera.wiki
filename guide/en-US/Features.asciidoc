@@ -131,14 +131,14 @@ For some applications, it makes sens to always sort selections by a specific
 attribute (e.g an integer identifier or a name). For model compilers, this
 allows output code to be diffable without explicit sorting in the application.
 
-Ciera allows users to mark an attribute on a class to be the default sort key.
+Ciera allows users to mark an attribute to be the global default sort key.
 Details on how to mark this can be found [TODO].
 
 Ciera also provides more complex sorting with the `SORT` external entity. See
 <<Ciera specific utilities>> for more information.
 
-CAUTION: If a sort key is marked, every selection of the marked class will be
-sorted. Consider how this may effect application performance.
+CAUTION: If a sort key is marked, every selection of a class with that
+attribute will be sorted. Consider how this may effect application performance.
 
 === Simulated time
 
