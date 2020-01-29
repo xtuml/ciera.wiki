@@ -27,7 +27,7 @@ references in [TODO].
 ==== JSON serialized message passing
 
 Ciera was designed with deploying components across networks in mind. For this
-reason, the message passing mechanism between components comes with builtin
+reason, the message passing mechanism between components comes with built-in
 JSON serialization and deserialization support.  For every message sent from a
 port, an instance of the `IMessage` interface is created for each message and
 passed to the port of the peer component. There, the values are unpacked and
@@ -231,7 +231,7 @@ way:
 
 Ciera provides default implementations for useful external entities. Unlike
 other model compilers, with Ciera, it is _not_ supported or recommended to
-overwrite the built in external entities with hand written implementations
+overwrite the built-in external entities with hand written implementations
 (although this feature may be supported in the future). If a user would like to
 write a custom implementation of these external entities, a completely new EE
 with unique key letters should be created to do so.
