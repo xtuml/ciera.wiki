@@ -17,10 +17,10 @@ re-loaded.
 
 ==== Enabling the SQL loader/dumper
 
-To enable the SQL tool, first add the `InstanceLoading` mark with "SQL" as the
+To enable the SQL tool, first add the `InstanceLoading` mark with "Sql" as the
 value. See <<Instance loading>> for mark details. Next add the `sql` tool as an
 execution step to the project `pom.xml`. You will need to define an ouptut
-location for the core code generator so the instances can be loaded byt eh `sql`
+location for the core code generator so the instances can be loaded by the `sql`
 tool to generate the loader/dumper. This file can be anything, but simply serves
 as an intermediate landing location between the two code generators:
 
