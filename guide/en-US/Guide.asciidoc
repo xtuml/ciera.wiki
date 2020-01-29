@@ -11,6 +11,8 @@ This is the root file for Ciera User Guide
 == Preface
 TODO:  Write preface.  Explain stuff to expect.
 
+Versioning policy
+
 ////
 Sub sections
 ////

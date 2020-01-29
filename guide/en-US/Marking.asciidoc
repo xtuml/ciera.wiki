@@ -18,8 +18,8 @@ where `<path>` is a unique identifier for the element you desire to mark,
 `<mark_name>` is the name of the feature, `<markable_type>` is the xtUML element
 type marked, and `<value>` is the value passed in to the feature.
 
-A `*` for the path denotes all elements of that type. A `*` for the path and for
-the markable type denotes a system-wide mark.
+A `+*+` for the path denotes all elements of that type. A `+*+` for the path
+and for the markable type denotes a system-wide mark.
 
 === Application name
 

@@ -37,9 +37,15 @@ https://pyxtuml.readthedocs.io/en/master/cli.html#oal-prebuilder[here]. Using
 projects can be built and executed entirely on a system with no BridgePoint
 installation, making it much easier to integrate into server builds.
 
+The `pyxtuml` pre-builder is significantly faster for small-medium sized
+projects since it does not suffer the weight of Eclipse, however for very large
+projects, the BridgePoint pre-builder is actually faster. It should also be
+noted that the BridgePoint pre-builder remains the gold standard implementation
+for OAL parsers.
+
 The `pyxtuml` pre-builder is the preferred pre-build solution for Ciera projects
-because of the benefits listed above, however it does introduces an external
-dependency. `pyxtuml` must be installed on the system:
+because of its light weight and portability, however it does introduces an
+external dependency. `pyxtuml` must be installed on the system:
 
  pip install pyxtuml
 
@@ -343,25 +349,215 @@ as a build dependency (self-building compilers are confusing!).
 
 ==== `bridgepoint-pre-build`
 
+The BridgePoint pre-build goal uses the BridgePoint CLI to pre-build a project
+in a pre-defined Eclipse workspace. It requires that BridgePoint be installed
+and a workspace be set up, however it does not require a window manager (it can
+still be part of a server build).
+
+===== bpHome
+
+The location of the BridgePoint installation. If no value for "bpHome" is
+specified, the build will fail.
+
+===== workspace
+
+The location of the BridgePoint workspace where the models are imported. The
+name of the Maven project is used to determine which project in the workspace to
+build. This implies that the name of the Maven project and the name of the
+BridgePoint project _must_ match. If no value for "workspace" is specified, the
+build will fail. All models required for the build must be imported into the
+workspace including the Ciera runtime library. An easy way to check this is to
+run a "parse all"  in the BridgePoint workspace and verify that there are no
+parse errors due to missing model elements.
+
+===== Environment variables
+
+The previous two options can be specified by environment variables BPHOME and
+WORKSPACE respecitively. This can be useful if you are working on multiple Ciera
+projects in the same workspace or if you prefer not to couple development
+workspace and tool paths with your project source code.
+
+===== Example
+
+ <execution>
+   <id>pre-build</id>
+   <goals>
+     <goal>bridgepoint-pre-build</goal>
+   </goals>
+   <configuration>
+     <bpHome>/Users/levi/xtuml/m6190.2019-12-18-1004_nightly-build/BridgePoint.app/Contents/Eclipse</bpHome>
+     <workspace>/var/folders/6n/ybm_82hn3wq4w972zjl90q9w0000gp/T/tmp.issCz64J</workspace>
+   </configuration>
+ </execution>
+
+NOTE: Since BridgePoint manages the acutal pre-build, the location of the output
+model file is determined by BridgePoint. You will have to refer to the
+BridgePoint project to confirm what this location is. As of this writing,
+BridgePoint outputs pre-built model files to
+`gen/code_generation/<project_name>.sql` where `<project_name>` is the name of
+the BridgePoint project.
+
+==== `core`
+
+The core goal is the main code generation tool. For most Ciera projects, one of
+the pre-build goals and the core goal are all that is necessary to build the
+project.
+
+===== input
+
+The location of the input pre-built model file for translation. The default
+value is the same as the default <<outputFile>> of the `pyxtuml` pre-build goal.
+
+===== output
+
+The location of an output file where instances of OOA of OOA and Ciera
+architectural models will be dumped. The default value is an empty string (which
+causes the compiler to skip dumping output). This option is used if there is a
+downstream compiler that you need to load the instance population to generate
+additional Java source files.
+
+===== genDir
+
+The location where the generated Java source will be output. The default value
+is `generated-sources/java` in the project build directory.
+
+===== Example
+
+ <execution>
+   <id>ciera-core</id>
+   <goals>
+     <goal>core</goal>
+   </goals>
+ </execution>
+
+==== `sql`
+
+The SQL goal generates a SQL insert statement loader/dumper for the model. For
+more information, see the link:Persistence[Persistence] chapter. The
+configuration parameters are identical to the `core` goal.
+
+==== `template`
+
+The template goal parses a set of RSL templates and generates a template
+registry. It also processes RSL substitutions in literal strings within OAL. For
+more information, see the link:Templating[Templating] chapter. The configuration
+parameters are identical to the `core` goal.
+
 === Building without Maven
+
+Although it is not recommended, Ciera is not strictly dependent on Maven. This
+section will demonstrate step by step how to download the Ciera artifacts, build
+and run the MicrowaveOven example project.
+
+==== Download the artifacts
+
+The Ciera runtime library and core generation tool are needed. Download directly
+from Maven central with:
+
+ wget https://search.maven.org/remotecontent?filepath=io/ciera/runtime/1.1.11/runtime-1.1.11.jar -O runtime.jar
+ wget https://search.maven.org/remotecontent?filepath=io/ciera/tool-core/1.1.11/tool-core-1.1.11.jar -O core.jar
+ wget https://search.maven.org/remotecontent?filepath=org/antlr/antlr4-runtime/4.7.1/antlr4-runtime-4.7.1.jar -O antlr.jar
+
+==== Pre-build
+
+Pre-build the model with:
+
+ python -m bridgepoint.prebuild -o MicrowaveOven.sql runtime.jar models/
+
+Alternatively, import the project into a BridgePoint workspace and import
+existing projects from the `runtime.jar` archive and run a pre-build within
+BridgePoint.
+
+==== Generate code
+
+Generate Java source with:
+ 
+ mkdir src-gen
+ java -cp runtime.jar:antlr.jar:core.jar io.ciera.tool.CoreTool -i MicrowaveOven.sql --gendir src-gen --cwd .
+
+==== Compile the Java code
+
+Compile Java with:
+
+ find src-gen/ -name *.java > sources.txt
+ javac -cp runtime.jar -d bin @sources.txt
+
+==== Run the application
+
+Run with:
+
+ java -cp runtime.jar:bin microwaveoven.MicrowaveOvenApplication
+
+==== Ciera core generator CLI
+
+As demonstrated above, it is possible to use Ciera without Maven -- in fact, the
+Ciera compiler itself is only a small piece in a longer build chain including
+pre-build, generation, compilation, and execution. The code generator has its
+own command line interface and Maven simply maps configuration from the
+`pom.xml` file to existing CLI options.
+
+The following is the output of passing `-h` to the Ciera tool:
+
+ $ java -cp runtime.jar:antlr.jar:core.jar io.ciera.tool.CoreTool -h
+ Usage:
+   --cwd <root_dir>     : base working directory
+   --gendir <gen_dir>   : generated output directory
+   -i <input_file>      : input file
+   -o <output_file>     : output file
+   --use-version <use_version> : version identifier for generated components
+   -h, --help           : Print usage information.
 
 === Running projects
 
+When running projects generated with Ciera, in addition to the the compiled Java
+classes, some libraries must be in the classpath.
+
+- For all Ciera generated projects, the Ciera runtime library must be in the
+  classpath. In general, the runtime library must have the same major version
+  as the version of the code generation tool used to generate the code (for
+  more details on the Maven versioning policy, see
+  https://cwiki.apache.org/confluence/display/MAVEN/Version+number+policy[here]).
+
+- For projects using JSON serialization for message passing, the JSON library
+  found https://search.maven.org/artifact/org.json/json/20190722/bundle[here]
+  is required.
+
+- For projects using SQL instance loading, the Antlr 4.7.1 runtime library is
+  required.
+
+- Any other external libraries referenced in hand written code must be on the
+  classpath.
+
+If you are using Maven as your build tool, all of these dependencies will be
+downloaded in your local Maven repository which is a nice consistent place to
+reference them. The Ciera example projects each have a "run" bash script which
+builds the classpaths from the JARs installed in the local Maven repository.
+
 === Using the Ciera "nightly build"
 
+Release versions of Ciera will be published to the Maven central repository.
+This is the default repository for Maven and artifacts hosted here will be
+downloaded automatically with no extra configuration.
 
+Snapshot versions of Ciera (i.e. development versions/nightly builds) are hosted
+in the Sonatype snapshot repository. To access development versions of Ciera,
+you must add the following `<repository>` and `<pluginRepository>` definitions
+in your project `pom.xml` or in your Maven `settings.xml`. More information on
+declaring additional repositories can be found
+https://maven.apache.org/pom.html#Repositories[here].
 
-Snapshot repo (nightly build)
+ <repository>
+   <id>snapshot-repo</id>
+   <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+   <releases><enabled>false</enabled></releases>
+   <snapshots><enabled>true</enabled></snapshots>
+ </repository>
 
-<repositories>
-  <repository>
-    <id>snapshot-repo</id>
-    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-    <releases>
-      <enabled>false</enabled>
-    </releases>
-    <snapshots>
-      <enabled>true</enabled>
-    </snapshots>
-  </repository>
-</repositories>
+ <pluginRepository>
+   <id>snapshot-repo</id>
+   <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+   <releases><enabled>false</enabled></releases>
+   <snapshots><enabled>true</enabled></snapshots>
+ </pluginRepository>
+
+< link:Marking[prev: Marking] | link:Persistence[next: Persistence] >
