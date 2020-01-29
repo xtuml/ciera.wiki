@@ -1,7 +1,10 @@
 = Ciera User Guide
-Levi Starrett
-v1.0.0, 2020-01
+:author: Levi Starrett
+:email:  levil@roxsoftware.com.com
+:revnumber: 1.0
+:revdate: January 31st, 2020
 :doctype: book
+:lang: en
 
 [preface]
 == Preface
