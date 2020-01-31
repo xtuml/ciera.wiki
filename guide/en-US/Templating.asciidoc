@@ -54,7 +54,7 @@ Include a template with
  T::include(file:"t.mytemplate.java");
 
 More detailed documentation can be found in the
-https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/template/util/T[API
+https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/template/util/T[API
 docs]
 
 ==== Limitations

@@ -244,9 +244,9 @@ section.
 
 Ciera provides a standard implementation for the following EEs built into xtUML.
 
-- Architecture (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/ARCH[ARCH])
-- Logging (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/LOG[LOG])
-- Time (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/TIM[TIM])
+- Architecture (https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/summit/util/ARCH[ARCH])
+- Logging (https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/summit/util/LOG[LOG])
+- Time (https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/summit/util/TIM[TIM])
 
 Ciera does not implement the "State Save" external entity.
 
@@ -255,9 +255,9 @@ Ciera does not implement the "State Save" external entity.
 Ciera provides implementations for the following additional utilities. Detailed
 usage and descriptions can be found in the API docs for each utility.
 
-- Math library (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/MATH[MATH])
-- String library (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/STRING[STRING])
-- Command line parsing (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/CMD[CMD])
-- Selection sorting (https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/summit/util/SORT[SORT])
+- Math library (https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/summit/util/MATH[MATH])
+- String library (https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/summit/util/STRING[STRING])
+- Command line parsing (https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/summit/util/CMD[CMD])
+- Selection sorting (https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/summit/util/SORT[SORT])
 
 < link:Jump_Start[prev: Jump Start] | link:Restrictions_Limitations[next: Restrictions/Limitations] >

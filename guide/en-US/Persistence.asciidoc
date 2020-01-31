@@ -55,7 +55,7 @@ will load instances from standard input.
 
 will write the instance population to standard output. More detailed
 documentation can be found in the
-https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/instanceloading/sql/util/SQL[API
+https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/instanceloading/sql/util/SQL[API
 docs]
 
 ==== Limitations
@@ -96,7 +96,7 @@ and a set of bridges that allow hand written code to create and manipulate
 instances from hand written code.
 
 The details of this API can be found in the LOAD external entity
-https://xtuml.github.io/ciera/apidocs/latest/runtime/io/ciera/runtime/instanceloading/generic/util/LOAD[API
+https://xtuml.github.io/cieradoc/apidocs/latest/runtime/io/ciera/runtime/instanceloading/generic/util/LOAD[API
 docs]
 
 === Support for other loader/dumpers
