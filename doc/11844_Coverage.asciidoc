@@ -27,12 +27,92 @@ provide firm answers to questions about language coverage.
 
 === 4 Analysis
 
-This section sets out a brief analysis of the problem to be resolved.
+==== 4.1 Methods
+
+First, I started my analysis by `grep`ing the source OAL of the model compiler
+for key letters of OOA of OOA classes and OOA of OOA relationship numbers. While
+this is not a conclusive test, it will give me an idea of what chunks are
+missing. Through a series of shell commands, I manipulated the xtUML schema
+(`xtumlmc_schema.sql` from the `xtuml/mc` repository) to be a list of key
+letters and relationships, each on one line. There are 888 unique classes and
+relationships in the OOA of OOA schema (including translation extensions). Then
+I used the following archetype to separate the structural Ciera model from the
+OAL. I passed the pre-build output of the Ciera source project to the archetype.
+There are 8312 lines of OAL in the Ciera compiler project.
+
+ .select many d_tsvcs from instances of D_TSVC
+ .for each d_tsvc in d_tsvcs
+ ${d_tsvc.Action_Semantics}
+ .end for
+ .select many o_dbattrs from instances of O_DBATTR
+ .for each o_dbattr in o_dbattrs
+ ${o_dbattr.Action_Semantics}
+ .end for
+ .select many o_tfrs from instances of O_TFR
+ .for each o_tfr in o_tfrs
+ ${o_tfr.Action_Semantics}
+ .end for
+ .select many sm_acts from instances of SM_ACT
+ .for each sm_act in sm_acts
+ ${sm_act.Action_Semantics}
+ .end for
+ .select many spr_pos from instances of SPR_PO
+ .for each spr_po in spr_pos
+ ${spr_po.Action_Semantics}
+ .end for
+ .select many spr_pss from instances of SPR_PS
+ .for each spr_ps in spr_pss
+ ${spr_ps.Action_Semantics}
+ .end for
+ .select many spr_ros from instances of SPR_RO
+ .for each spr_ro in spr_ros
+ ${spr_ro.Action_Semantics}
+ .end for
+ .select many spr_rss from instances of SPR_RS
+ .for each spr_rs in spr_rss
+ ${spr_rs.Action_Semantics}
+ .end for
+ .select many s_brgs from instances of S_BRG
+ .for each s_brg in s_brgs
+ ${s_brg.Action_Semantics}
+ .end for
+ .select many s_syncs from instances of S_SYNC
+ .for each s_sync in s_syncs
+ ${s_sync.Action_Semantics}
+ .end for
+ .emit to file "oal.txt"
+
+Run the archetype with:
+
+ python -m rsl.gen_erate -nopersist -import xtumlmc_schema.sql -import input.sql -arch dump_oal.arc
+
+After this, I used the following script to `grep` the OAL and report elements
+that are not present.
+
+ while read ELEM; do
+   grep $ELEM oal.txt &> /dev/null
+   if [[ $? != 0 ]]; then
+     echo $ELEM
+   fi
+ done
+
+The initial results were that 525 out of 888 elements were missing. _~41%
+coverage_
+
+Next I pared down the input elements to remove translation extensions,
+translation marking, and non executable OOA of OOA subsystems. I did this in a
+quick pass and did not attempt to remove Verifier related classes.
+
+The result from this test was 320 missing out of 683. _~53% coverage_
+
+I then separated these two categories into classes and relationships to see the
+individual coverage percentages.
+
+Classes: missing 76/224. _~66% coverage_
+
+Relationships: missing 244/459. _~46% coverage_
 
 === 5 Document References
-
-In this section, list all the documents that the reader may need to refer to.
-Give the full path to reference a file.
 
 . [[dr-1]] https://support.onefact.net/issues/NNNNN[NNNNN - headline]
 . [[dr-2]] ...
