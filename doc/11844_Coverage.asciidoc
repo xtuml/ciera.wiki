@@ -39,9 +39,3 @@ Give the full path to reference a file.
 . [[dr-1]] https://support.onefact.net/issues/NNNNN[NNNNN - headline]
 . [[dr-2]] ...
 . [[dr-3]] link:../8073_masl_parser/8277_serial_masl_spec.md[Serial MASL (SMASL) Specification]
-
----
-
-This work is licensed under the Creative Commons CC0 License
-
----
