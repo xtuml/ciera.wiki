@@ -7,8 +7,8 @@ The following describes the available marks and how to use them.
 Marks are defined using comma separated values in the `application.mark` file.
 Available features are defined using comma separated values in the
 `features.mark` file. This file must be present and populated for marks to be
-loaded properly. The master version of this file can be found
-https://github.com/xtuml/ciera/blob/master/features.mark[here].
+loaded properly. The master version of this file can be found at
+https://github.com/xtuml/ciera/blob/master/features.mark[features.mark].
 
 Marks in `application.mark` are in the format:
 
@@ -94,9 +94,9 @@ of an instance operation.
 === Simulated time
 
 Ciera supports simulated time. For more detail about how simulated time affects
-application behavior, see link:Features#simulated-time[here]. To enable
-simulated time for a component, add the following to your `application.mark`
-file:
+application behavior, see link:Features#simulated-time[Features: Simulated
+time]. To enable simulated time for a component, add the following to your
+`application.mark` file:
 
  <component_name>,EnableSimulatedTime,Component,true
 
@@ -155,8 +155,8 @@ the main version identifier is overridden
 Ciera allows unused model elements (classes and associations) to be marked for
 exclusion. This can be useful if you are including a subsystem from another
 project as a package reference and are not using part of the model. See
-link:Features#exclusions[here] to read about the behavior and limitations of
-this feature. To configure exclusions, add the following to your
+link:Features#exclusions[Features: Exclusions] to read about the behavior and
+limitations of this feature. To configure exclusions, add the following to your
 `application.mark` file:
 
  <path>,Exclude,Model Class,true
@@ -189,9 +189,9 @@ including the project name).
 === Port implementation class
 
 Ciera allows users to provide their own implementations for ports. See
-link:Features#custom-iport-implementation[here] to read about the behavior and
-limitations of this feature. To configure exclusions, add the following to your
-`application.mark` file:
+link:Features#custom-iport-implementation[Features: Custom IPort
+implementation] to read about the behavior and limitations of this feature. To
+configure exclusions, add the following to your `application.mark` file:
 
  <path>,BaseClass,Port,<class_name>
 

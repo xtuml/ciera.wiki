@@ -26,15 +26,16 @@ First, Ciera requires clean, parsed model data with all proxies resolved, in a
 single file. This has historically been a task handled for model compilers by
 the BridgePoint tool itself. Ciera supports pre-built output from BridgePoint.
 
-Ciera also supports ouptut from the `pyxtuml` pre-builder. `pyxtuml` is a Python
-based dynamic xtUML tool used as the model backend by the `pyrsl` RSL generator.
-Details about `pyxtuml`, its author and its history can be seen
-https://pyxtuml.readthedocs.io/en/master/[here]. Specific details about the
-pre-builder feature can be seen
-https://pyxtuml.readthedocs.io/en/master/cli.html#oal-prebuilder[here]. Using
-`pyxtuml` allows Ciera to be free of build dependencies on BridgePoint. Ciera
-projects can be built and executed entirely on a system with no BridgePoint
-installation, making it much easier to integrate into server builds.
+Ciera also supports ouptut from the `pyxtuml` pre-builder. `pyxtuml` is a
+Python based dynamic xtUML tool used as the model backend by the `pyrsl` RSL
+generator.  Details about `pyxtuml`, its author and its history can be seen in
+the https://pyxtuml.readthedocs.io/en/master/[pyxtuml documentation]. Specific
+details about the pre-builder feature can be seen in the
+https://pyxtuml.readthedocs.io/en/master/cli.html#oal-prebuilder[OAL
+prebuilder] section. Using `pyxtuml` allows Ciera to be free of build
+dependencies on BridgePoint. Ciera projects can be built and executed entirely
+on a system with no BridgePoint installation, making it much easier to
+integrate into server builds.
 
 The `pyxtuml` pre-builder is significantly faster for small-medium sized
 projects, since it does not suffer the weight of Eclipse, however for very
@@ -173,8 +174,8 @@ and the core generation. The pre-build is done by pyxtuml and the core
 generation is done by the core model compiler. Other projects might also have
 executions for generating instance loaders/dumpers or template utilities. The
 pre-build section can be used to configure the BridgePoint pre-builder if that
-is preferred. See the <<`ciera-maven-plugin` in detail>> section for more on
-BridgePoint pre-builder.
+is preferred. See the link:#ciera-maven-plugin-in-detail[`ciera-maven-plugin`
+in detail] section for more on BridgePoint pre-builder.
 
  <resources>
    <resource>
@@ -515,7 +516,8 @@ classes, some libraries must be in the classpath.
   classpath. In general, the runtime library must have the same major version
   as the version of the code generation tool used to generate the code (for
   more details on the Maven versioning policy, see
-  https://cwiki.apache.org/confluence/display/MAVEN/Version+number+policy[here]).
+  https://cwiki.apache.org/confluence/display/MAVEN/Version+number+policy[Maven
+  version number policy]).
 
 - For projects using JSON serialization for message passing, the JSON library
   found https://search.maven.org/artifact/org.json/json/20190722/bundle[here]

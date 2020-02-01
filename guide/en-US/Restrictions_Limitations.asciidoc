@@ -10,7 +10,7 @@ throughout the user guide where it was natrual to discuss them.
 === Coverage analysis
 
 A more formal analysis of meta-model coverage has been performed and can be
-accessed online link:11844_Coverage[here].
+accessed online link:11844_Coverage[Engineering Documentation: 11844_Coverage].
 
 === Interfaces
 
