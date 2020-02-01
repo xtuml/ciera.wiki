@@ -1,5 +1,74 @@
 == Restrictions and Limitations
 
-TODO
+Since Ciera was first developed pragmatically as a personal side project, its
+design and implementation was not driven by the same requirements as a
+"production" model compiler -- pieces were implemented little by litte as
+needed by the few applications it was used to translate. This chapter describes
+the main restrictions and limiations of Ciera. Other restrictions are peppered
+throughout the user guide where it was natrual to discuss them.
+
+=== Coverage analysis
+
+A more formal analysis of meta-model coverage has been performed and can be
+accessed online link:11844_Coverage[here].
+
+=== Interfaces
+
+Ciera only supports asynchronous interface singals. Interface operations are not
+supported. Modelers must design their applications to be asynchronous and
+operate without relying on synchronous operations across component boundaries.
+
+=== State Machines
+
+State machines are the area of greatest weakness for Ciera. While technically
+any desired behavior can be achieved with the current support, many model
+constructs are missing.
+
+==== Class-based (assigner) state machines
+
+Ciera does not support class-based state machines. To achieve the same result, a
+modeler must create a new singleton class to act as assigner. Corollary to this,
+signal events are not supported. OAL actions must be written to "forward" events
+to the appropriate instance state machine to emulate this pattern
+
+==== Creation events
+
+Ciera does not support creation events. Instances must always be created
+synchronously. It is trivial to achieve the same effect by creating an instance
+with a create statement and then subsequently generating an event to the new
+instance. Sometimes it is necessary to create a dummy start state to represent
+the non-existent state.
+
+==== Polymorphic events
+
+Ciera does not support polymorphic events. Modelers must manually "pass down"
+events by having a switch like statement in the super type state machine to
+generate an event to the correct subtype.
+
+==== Other
+
+- Ciera does not support transition actions bodies
+- Ciera does not support designating states as final states
+
+=== Types
+
+- Ciera does not support structured data types
+- Ciera does not support declaring ranges on user defined types
+
+=== Deployments
+
+Deployments are an alternative style system modeling scheme introduced to meet
+the needs of the MASL community. Ciera supports the component system modeling
+paradigm and does not provide any support for deployments.
+
+=== Miscellaneous
+
+- Ciera does not support derived associations
+- Ciera does not support delegations
+- Ciera does not support exceptions
+- Ciera does not honor default values on attributes (attributes are always
+  initialized with the type default value)
+- Ciera does not support baseless referential attributes
+- Ciear does not support passing parameters by reference
 
 < link:Feature[next: Features] | link:Marking[next: Marking] >
