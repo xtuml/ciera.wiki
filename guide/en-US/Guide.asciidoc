@@ -5,6 +5,7 @@
 :revdate: January 31st, 2020
 :doctype: book
 :lang: en
+:front-cover-image: image:images/logo.jpg[Ciera]
 
 [preface]
 == Preface
