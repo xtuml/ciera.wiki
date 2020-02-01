@@ -1,4 +1,3 @@
-Engineering Documentation
--------------------------
+== Engineering Documentation
 
 - link:11844_Coverage[#11844 Coverage Analysis] +
