@@ -154,11 +154,11 @@ omitted from this analysis.
 ===== 4.2.6 Constants
 
 - Constants are supported but with a caveat. Constant references are supported
-  (see TODO), but they are treated as a macro and the value of the constant
-  replaces the reference in generated code. There is no generation of code for
-  the constant specifications themselves. Depending on the requirements of the
-  architecture, this is usually _good enough_ (this is the strategy MC-3020
-  uses).
+  (see <<4.2.13 Value>>), but they are treated as a macro and the value of the
+  constant replaces the reference in generated code. There is no generation of
+  code for the constant specifications themselves. Depending on the
+  requirements of the architecture, this is usually _good enough_ (this is the
+  strategy MC-3020 uses).
 
 ===== 4.2.7 Deployment
 
@@ -196,7 +196,7 @@ omitted from this analysis.
 - Generate to creator is not supported
 
 In general terms, class state machines and creation events are not supported.
-See TODO.
+See <<4.2.11 State Machine>>.
 
 ===== 4.2.11 State Machine
 
