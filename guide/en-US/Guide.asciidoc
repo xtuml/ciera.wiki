@@ -1,11 +1,11 @@
 = Ciera User Guide
-:author: Levi Starrett
-:email:  levil@roxsoftware.com.com
-:revnumber: 1.0
-:revdate: January 31st, 2020
+Levi Starrett
+2020-01-31
+:email:  levil@roxsoftware.com
+:updated: 2020-01-31
+:title-logo-image: image:images/logo.png[pdfwidth=4.25in,align=center]
 :doctype: book
 :lang: en
-:front-cover-image: image:images/logo.jpg[Ciera]
 
 [preface]
 == Preface
