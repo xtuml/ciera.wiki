@@ -1,3 +1,5 @@
+image::images/logo.png[Ciera]
+
 === Welcome to the Ciera project!
 
 - The link:Guide[User Guide] (or the
