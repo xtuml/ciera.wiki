@@ -71,4 +71,9 @@ paradigm and does not provide any support for deployments.
 - Ciera does not support baseless referential attributes
 - Ciear does not support passing parameters by reference
 
+=== Known bugs
+
+If you are running into a problem, be sure to check the
+https://support.onefact.net/projects/ciera/[issue tracker] for known bugs.
+
 < link:Feature[next: Features] | link:Marking[next: Marking] >
