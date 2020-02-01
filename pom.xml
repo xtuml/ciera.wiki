@@ -57,11 +57,12 @@
             </goals>
             <configuration>
               <backend>pdf</backend>
-              <sourceHighlighter>coderay</sourceHighlighter>
+              <sourceHighlighter>rogue</sourceHighlighter>
               <attributes>
                 <icons>font</icons>
                 <pagenums/>
                 <toc/>
+                <toclevels>3</toclevels>
                 <idprefix/>
                 <idseparator>-</idseparator>
               </attributes>

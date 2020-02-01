@@ -17,7 +17,7 @@ image::images/logo.png[Ciera]
 
  git clone https://github.com/xtuml/ciera.wiki
  cd ciera.wiki
- mvn package
+ mvn clean process-resources
 
 The above commands will produce a PDF of the user guide:
-`target/docbook/publish/en-US/pdf/Ciera User Guide.pdf`
+`target/generated-docs/CieraUserGuide.pdf`
