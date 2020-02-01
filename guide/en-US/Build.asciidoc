@@ -2,11 +2,10 @@
 
 === Quick word about Maven
 
-Ciera is built using Maven itself and it is used extensively to build other
+Ciera itself is built using Maven and it is used extensively to build other
 Ciera-based applications. Maven is an incredibly useful tool, but it can be
-frustrating if you do not understand it. I strongly recommend taking a couple
-hours to read and learn the basics -- you will lose at least a couple hours to
-pulling at your hair if you don't.
+frustrating if you do not understand it. I recommend taking a couple hours to
+read and learn the basics.
 
 https://maven.apache.org/what-is-maven.html[What is Maven?]
 
@@ -38,10 +37,10 @@ projects can be built and executed entirely on a system with no BridgePoint
 installation, making it much easier to integrate into server builds.
 
 The `pyxtuml` pre-builder is significantly faster for small-medium sized
-projects since it does not suffer the weight of Eclipse, however for very large
-projects, the BridgePoint pre-builder is actually faster. It should also be
-noted that the BridgePoint pre-builder remains the gold standard implementation
-for OAL parsers.
+projects, since it does not suffer the weight of Eclipse, however for very
+large projects, the BridgePoint pre-builder is actually faster. It should also
+be noted that the BridgePoint pre-builder remains the gold standard
+implementation for OAL parsers.
 
 The `pyxtuml` pre-builder is the preferred pre-build solution for Ciera projects
 because of its light weight and portability, however it does introduces an
@@ -261,7 +260,7 @@ The GPS Watch example is comprised of five separate projects. Each has its own
 `pom.xml` in which its `.xtuml` files are zipped up in the output JAR. The
 system deployment project that is translated with Ciera declares Maven
 dependencies on each of the four "library" projects and all of their xtUML
-modeled elements are sucked in automatically to the pre-build.
+modeled elements are pulled in automatically to the pre-build.
 
 I see a future in which a widely used data model like the `mcooa` project is
 built with Maven and published and model compiler projects can easily access it

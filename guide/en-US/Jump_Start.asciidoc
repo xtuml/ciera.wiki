@@ -36,7 +36,7 @@ On macOS:
 
 === Download the Ciera runtime library
 
-NOTE: This step is not necessary if you have build a Ciera project before
+NOTE: This step is not necessary if you have built a Ciera project before
 (including the examples). It simply downloads the runtime library (including
 modeled artifacts).
 
@@ -68,7 +68,7 @@ runtime project and click "Finish".
 === Setting up the Maven build
 
 . Navigate to the Eclipse project location
-. Create a director called `gen/`
+. Create a directory called `gen/`
 . Create a file called `gen/features.mark` with the following contents:
 +
  *,ApplicationName

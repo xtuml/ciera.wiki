@@ -16,7 +16,7 @@ symbols as input and produce a string as output.
 
 To enable the SQL tool, first add the `TemplateDir` mark with the path to your
 templates as the
-value. See <<Template direcotry>> for mark details. Next add the `template` tool as an
+value. See <<Template directory>> for mark details. Next add the `template` tool as an
 execution step to the project `pom.xml`. You will need to define an ouptut
 location for the core code generator so the instances can be loaded by the
 `template`

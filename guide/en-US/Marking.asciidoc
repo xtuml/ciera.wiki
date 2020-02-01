@@ -21,6 +21,11 @@ type marked, and `<value>` is the value passed in to the feature.
 A `+*+` for the path denotes all elements of that type. A `+*+` for the path
 and for the markable type denotes a system-wide mark.
 
+NOTE: BridgePoint includes a marking editor for editing `application.mark`
+files. Unfortunately, BridgePoint does not include the wildcard (`+*+`) which
+the Ciera marking mechanism uses. Perhaps BridgePoint can be extended in the
+future to support Ciera style marks.
+
 === Application name
 
 By default the application Java class (entry point for the application) is
@@ -55,7 +60,7 @@ where `<package_name>` is your custom package location.
 === Root package
 
 The root package is the package that is the translation unit for the compiler.
-This mark is required. If it is missing, no code will be generated.Add the
+This mark is required. If it is missing, no code will be generated. Add the
 following to your `application.mark` file.
 
  *,RootPackage,*,<package_name>
@@ -82,9 +87,9 @@ following to your `application.mark` file:
  *,SortComparator,*,getName
 
 where `<attribute_getter>` is the name of the generated getter method for the
-attribute. Note that this mark can configure to be any method on the generated
-classes -- it could be configured to sort based on the return value of an
-instance operation.
+attribute. Note that this mark can be configured to be any method on the
+generated classes -- it could be configured to sort based on the return value
+of an instance operation.
 
 === Simulated time
 

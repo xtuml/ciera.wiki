@@ -19,7 +19,7 @@ Partial support for generating asynchronous applications is available through a
 mark. Typically an xtUML architecture will have some sort of long running
 dispatch loop (whether it is system-wide or more granular) that handles incoming
 stimuli (port messages and delayed events). Each time an outside stimulus is
-handled, the resulting generated events are handled until the system is quiet.
+handled, the resulting generated events are handled until the system quiesces.
 
 An async application responds to these outside stimuli by dynamically loading to
 handle a single request and then terminating after the transaction is completed
