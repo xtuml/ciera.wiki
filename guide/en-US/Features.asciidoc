@@ -209,7 +209,7 @@ larger application.
 
 This may look something like the following:
 
- IApplication app = new ExampleApplication();
+ ExampleApplication app = new ExampleApplication();
  app.setup(args, logger);
  app.initialize();
  Thread t = new Thread(app);
