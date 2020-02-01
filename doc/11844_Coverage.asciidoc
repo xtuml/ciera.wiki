@@ -1,7 +1,5 @@
 == Ciera compiler coverage analysis
 
-Ciera Project Note
-
 === 1 Abstract
 
 This note aims to concretely define what parts of the xtUML language are
