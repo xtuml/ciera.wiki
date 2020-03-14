@@ -1,8 +1,8 @@
 = Ciera User Guide
 Levi Starrett
-2020-01-31
+v2.1.0
 :email:  levil@roxsoftware.com
-:updated: 2020-01-31
+:updated: 2020-03-13
 :title-logo-image: image:images/logo.png[pdfwidth=4.25in,align=center]
 :doctype: book
 :lang: en
