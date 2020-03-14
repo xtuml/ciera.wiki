@@ -59,7 +59,7 @@ Project > Inter-project References.
 . Import the Ciera runtime library. Import > General > Existing Projects into
 Workspace. Tick the "Select archive file" and navigate to
 `~/.m2/repository/io/ciera/runtime/2.0.0/runtime-2.0.0.jar`. Select the
-runtime project and click "Finish".
+`runtime` project and click "Finish".
 . Open the "foo" function and enter the following code:
 +
  LOG::LogInfo(message:"Hello, World!");
