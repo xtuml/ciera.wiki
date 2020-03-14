@@ -63,6 +63,13 @@ Ciera source repository. Be sure to include a link to the issue and the
 engineering note in the pull request. From there a committer will work with you
 to review and merge the change into master.
 
+==== Contributing to the user guide
+
+To contribute to the user guide, simply edit pages in this wiki. Please tag all
+changes with a corresponding issue in your commit message. Discussion of
+changes to the user guide should occur in the issue before any changes are
+made.
+
 === How to build and distribute the user guide
 
 . Clone the repository.
