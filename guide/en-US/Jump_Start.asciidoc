@@ -25,14 +25,14 @@ On Ubuntu linux:
  sudo apt-get update && sudo apt-get install -y maven python-pip wget unzip
  pip install pyxtuml
  wget https://s3.amazonaws.com/xtuml-releases/nightly-build/org.xtuml.bp.product-linux.gtk.x86_64.zip
- unzip https://s3.amazonaws.com/xtuml-releases/nightly-build/org.xtuml.bp.product-linux.gtk.x86_64.zip
+ unzip org.xtuml.bp.product-linux.gtk.x86_64.zip
 
 On macOS:
 
  brew install maven wget unzip
  pip install pyxtuml
  wget https://s3.amazonaws.com/xtuml-releases/nightly-build/org.xtuml.bp.product-macosx.cocoa.x86_64.zip
- unzip https://s3.amazonaws.com/xtuml-releases/nightly-build/org.xtuml.bp.product-macosx.cocoa.x86_64.zip
+ unzip org.xtuml.bp.product-macosx.cocoa.x86_64.zip
 
 === Download the Ciera runtime library
 
