@@ -7,6 +7,21 @@ needed by the few applications it was used to translate. This chapter describes
 the main restrictions and limiations of Ciera. Other restrictions are peppered
 throughout the user guide where it was natrual to discuss them.
 
+=== Naming
+
+Ciera makes no attempt to correct or flag model element names which may cause
+compilation errors. Users should avoid choosing model element names which may
+conflict with Java reserved words, built in classes, or other model elements.
+
+Specific cases to avoid:
+
+- Names that would conflict with Java reserved words such as "enum", "public",
+  "while", etc.
+- Names that would conflict with built in Java language classes such as
+  "String", "Exception", etc.
+- Naming different types of model elements with the same name (e.g. a port
+  named the same as a class or an EE named the same as a datatype).
+
 === Coverage analysis
 
 A more formal analysis of meta-model coverage has been performed and can be
