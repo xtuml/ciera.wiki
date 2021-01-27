@@ -64,7 +64,7 @@ Elaborate on each point of the design describe how you implemented each step.
 This section breaks out the consequential work (as a numbered list) needed to
 meet the requirements specified in the Requirements section.
 
-=== 5 Implementation Comments
+=== 7 Implementation Comments
 
 If the design cannot be implemented as written or if it needs some
 modification, enumerate the changes to the design in this section. If there
@@ -80,7 +80,7 @@ the implementation as presented at the pre-implementation engineering review.
 | character  | Create UDT with core type `integer`
 |===
 
-==== 5.1 Item 1
+==== 7.1 Item 1
 
 [source,java]
 ----
@@ -94,9 +94,9 @@ the implementation as presented at the pre-implementation engineering review.
     }
 ----
 
-===== 5.1.1 Example sub-item
+===== 7.1.1 Example sub-item
 
-=== 6 Acceptance Test
+=== 8 Acceptance Test
 
 Outline all the tests that need to pass and describe the method that you
 will use to design and perform the tests.
@@ -108,11 +108,11 @@ will use to design and perform the tests.
   .. enumerated sub second
 . third
 
-=== 7 User Documentation
+=== 9 User Documentation
 
 Describe the end user documentation that was added for this change.
 
-=== 8 Code Changes
+=== 10 Code Changes
 
 - fork/repository: your_fork/repo_name
 - branch: your_branch_name_here
@@ -121,7 +121,7 @@ Describe the end user documentation that was added for this change.
  Put the file list here
 ----
 
-=== 9 Document References
+=== 11 Document References
 
 In this section, list all the documents that the reader may need to refer to.
 Give the full path to reference a file.
