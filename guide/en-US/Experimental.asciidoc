@@ -11,7 +11,9 @@ https://leviathan747.github.io/assets/images/GPSCiera.pdf[here] and demo video
 https://www.youtube.com/watch?v=nY984Yev5GI[here]
 
 This chapter will be brief as there is no point in detailed documentation on
-features that don't work -- the main point is to know that they exist.
+features that don't work -- the main point is to know that they exist. Some of
+these features are in release builds of Ciera, but others only exist as experiments
+in the `src-other` directory.
 
 === Asynchronous applications
 
