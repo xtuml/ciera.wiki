@@ -36,7 +36,7 @@ your fork of the repository. Each commit message should begin with `job
 ==== Documentation/Review
 
 For small bug fixes, conversation in the issue tracker is sufficient. However,
-for more extensive changes and features, an engineering not should be created.
+for more extensive changes and features, an engineering note should be created.
 
 To create a note in the wiki:
 
