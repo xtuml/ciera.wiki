@@ -17,21 +17,21 @@ The Stratus project was conducted to load MASL models (including action language
 === 3 Requirements
 
 ==== 3.1 Ciera shall support translating MASL models to the Ciera/Java target architecture
-3.1.1 MASL translation shall support textual MASL models (no BridgePoint required)
-3.1.2 MASL translation shall support xtUML models (BridgePoint may be required)
+===== 3.1.1 MASL translation shall support textual MASL models (no BridgePoint required)
+===== 3.1.2 MASL translation shall support xtUML models (BridgePoint may be required)
 
 ==== 3.2 Ciera shall be extended to support deployments
-3.2.1 Support of deployments shall be applicable to xtUML/OAL models
+===== 3.2.1 Support of deployments shall be applicable to xtUML/OAL models
 
 ==== 3.3 Ciera shall be extended to support independent compilation and deployment of domains (components)
-3.3.1 Independent compilation shall be supported for both deployment and component style system models
+===== 3.3.1 Independent compilation shall be supported for both deployment and component style system models
 
 ==== 3.4 Ciera shall be extended to support MASL-specific features not currently supported
-3.4.1 Analysis shall be conducted/reviewed with key user groups to determine this feature set
-3.4.2 The feature set may not exhaustively cover the MASL specification
+===== 3.4.1 Analysis shall be conducted/reviewed with key user groups to determine this feature set
+===== 3.4.2 The feature set may not exhaustively cover the MASL specification
 
 ==== 3.5 Coverage and correctness testing shall be conducted using a set of standard example models
-3.5.1 Test model set shall be produced/reviewed as a collaboration with key user groups
+===== 3.5.1 Test model set shall be produced/reviewed as a collaboration with key user groups
 
 === 4 Analysis
 
