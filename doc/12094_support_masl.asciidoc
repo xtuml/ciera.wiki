@@ -16,42 +16,108 @@ its use in vanilla or enterprise Java application development.
 
 ==== 2.1 Deployments <<dr-2>>
 
-As of early 2021, Ciera does not support Deployments.  Deployments were
-added to BridgePoint a few years back to natively support in xtUML the
-type of system modeling used by MASL users. In this flavor of modeling,
-domains provide publicly available services and define a set of service
-dependencies grouped in terminators.  Domains are then wired together
-with a deployment which matches calls from one domain's terminator to
-one or more publicly available services on other domains in the system.
+As of early 2021, Ciera does not support Deployments.
 
-==== 2.3 Stratus project <<dr-3>>
+Deployments were added to BridgePoint a few years back to natively support
+in xtUML the type of system modeling used by MASL users. In this flavor of
+modeling, domains provide publicly available services and define a set of
+service dependencies grouped in terminators.  Domains are then wired
+together with a deployment which matches calls from one domain terminator
+to one or more publicly available services on other domains in the system
+as defined within the Deployment.
 
-The Stratus project was conducted to load MASL models (including action language) into an xtUML metamodel. This project paved the way for MASL support in Ciera since it provides the way to load MASL into a model which can then be traversed and used to populate a Ciera target model. A proof of concept model based model compiler which generated back to textual MASL was produced along with this project.
+==== 2.3 Stratus Project <<dr-3>>
+
+As of early 2021, Ciera does not support translation of MASL.  However,
+a parser/loader for MASL does exist as result of _Stratus_ <<dr-3>>.
+
+The Stratus project was conducted to load MASL models (including action
+language) into an xtUML metamodel. This project paves the way for MASL
+support in Ciera, since it provides the means to load MASL into a model which
+can then be traversed and used to populate a Ciera target model. A proof of
+concept model based model compiler which generated back to textual MASL was
+produced along with this project.
 
 === 3 Requirements
 
-==== 3.1 MASL to Ciera Translation
-Ciera shall support translating MASL models to the Ciera/Java target
-architecture.
-===== 3.1.1 MASL translation shall support textual MASL models (no BridgePoint required)
-===== 3.1.2 MASL translation shall support xtUML models (BridgePoint may be required)
+==== 3.1 Ciera Base
 
-==== 3.2 Ciera shall be extended to support deployments
-===== 3.2.1 Support of deployments shall be applicable to xtUML/OAL models
+Ciera is an extant model compiler generating Java.  Unless specifically
+called out, existing Ciera architectural functionality will remain the
+same for the MASL-to-Java translator.  In other words, for specification
+purposes of capability already in place, the existing Ciera represents the
+specification for this project.
 
-==== 3.3 Ciera shall be extended to support independent compilation and deployment of domains (components)
-===== 3.3.1 Independent compilation shall be supported for both deployment and component style system models
+==== 3.2 MASL C++ Base
 
-==== 3.4 Ciera shall be extended to support MASL-specific features not currently supported
-===== 3.4.1 Analysis shall be conducted/reviewed with key user groups to determine this feature set
-===== 3.4.2 The feature set may not exhaustively cover the MASL specification
+Likewise, the existing MASL-to-C++ model compiler (commonly referred to as
+the 'MASL model compiler') represents another pool of behavior to inform
+new capabilities being added to Ciera.  MASL-to-C++ is not a specification
+but may serve as "prior art" or "preferred embodiment" for corresponding
+new features in Ciera MASL-to-Java.
 
-==== 3.5 Coverage and correctness testing shall be conducted using a set of standard example models
-===== 3.5.1 Test model set shall be produced/reviewed as a collaboration with key user groups
+==== 3.2 MASL Translation
+A two (or more) phase translation approach is taken by Ciera.  Initially,
+a source model is queried and populated into the Ciera model of
+architecture and target.  Afterwards, the target model is tranformed into
+textual Java.
+
+===== 3.2.1 MASL to Ciera Translation
+Ciera shall support model-to-model (M2M) translation of MASL models (from
+the OOA of MASL) into the Ciera/Java architecture target models.
+
+===== 3.2.2 Textual MASL Source
+MASL-to-Java translation shall support textual MASL model source (BridgePoint
+editor not required).
+
+===== 3.2.3 MASL-idiom xtUML Source
+MASL-to-Java translation shall support xtUML model source (BridgePoint
+editor may be required).
+
+==== 3.3 Deployments
+Support for Deployments shall be added to Ciera to generate linked Java
+runnable systems.
+
+===== 3.3.1 xtUML-OAL Deployments
+Deployment support shall be added to Ciera to translate xtUML-OAL idiom
+models.
+
+===== 3.3.2 xtUML-MASL Deployments
+Deployment support shall be added to Ciera to translate xtUML-MASL idiom
+models.
+
+==== 3.4 Independent Domains
+Ciera shall be extended to support individual independent compilation
+of a domain (component).
+
+==== 3.5 Persistence
+==== 3.6 Referential Integrity
+
+==== 3.7 MASL-Specific Features
+4 Ciera shall be extended to support MASL-specific features not currently
+supported by the model compiler.
+
+===== 3.7.1 Feature by Feature Analysis
+Analysis shall be conducted and subsequently reviewed with key user groups
+to determine and specify this feature set.  The feature set may not
+exhaustively cover the MASL specification.  Omissions shall be documented.
+
+==== 3.8 Test Coverage
+Testing of coverage and correctness shall be conducted using a set of standard
+example models.  The test model set shall be produced and reviewed as a
+collaboration with key user groups.
 
 === 4 Analysis
 
-Model based model compilation is centered around transformation of an instance population of a source model to a target model. For Ciera, the target model is already very well defined and the process to render to code is done. The bulk of this project will be the challenge of loading MASL into a source model and providing transformation functions to convert instances of the source model to the existing Ciera architecture model. Additionally, the target model must be extended in some minor ways to support all of the key features of MASL, however it has already been designed with this in mind.
+Model based model compilation is centered around transformation of an
+instance population of a source model to a target model. For Ciera, the
+target model is already well defined and the process to render to code is
+done. The bulk of this project will be the challenge of loading MASL into
+a source model and providing transformation functions to convert instances
+of the source model to the existing Ciera architecture model.
+Additionally, the target model must be extended in some minor ways to
+support the key features of MASL, however it has already been designed
+with this in mind.
 
 ==== 4.1 Source model selection
 
@@ -59,21 +125,49 @@ There are really two possibilities for the source model:
 . xtUML metamodel with additional extensions for MASL action language
 . The MASL metamodel produced by the Stratus project <<dr-3>>
 
-Support for the structural portions of the xtUML metamodel is already in place, however there is no support for MASL loading or representation of MASL activities in the xtUML metamodel. The MASL metamodel from the Stratus project covers all of the MASL language and already supports instance loading from MASL text. This model shall be used as the loader for the MASL flavored Ciera.
+Support for the structural portions of the xtUML metamodel is already in
+place, however there is no support for MASL loading or representation of
+MASL activities in the xtUML metamodel. The MASL metamodel from the
+Stratus project covers all of the MASL language and already supports
+instance loading from MASL text. This model shall be used as the loader
+for the MASL flavored Ciera.
 
-The existing textual MASL export tool (compiler) for BridgePoint can be used to render models maintained directly in BridgePoint to textual MASL before being passed to Ciera as part of a model compiler chain, however this process will require a BridgePoint installation on the system where the build occurs.
+The existing textual MASL export tool (compiler) for BridgePoint can be
+used to render models maintained directly in BridgePoint to textual MASL
+before being passed to Ciera as part of a model compiler chain.  This
+process will require a BridgePoint installation on the system where the
+build occurs.
 
 ==== 4.2 Target model/architecure extensions
 
 ===== 4.2.1 Deployments
 
-MASL models follow a "deployment" idiom for combining application domains into a system. These are represented as xtUML deployments of `project`s in textual MASL. Currently Ciera only natively supports xtUML components/interfaces for system modeling, however even support of this is limited. Any project that requires components to be deployed across network or other boundaries must provide custom port implementations.
+MASL models follow a "deployment" idiom for combining application domains
+into a system. These are represented as xtUML deployments of `project`s in
+textual MASL. Currently Ciera only natively supports xtUML
+components/interfaces for system modeling, however even support of this is
+limited. Any project that requires components to be deployed across
+network or other boundaries must provide custom port implementations.
 
-This work will introduce the "MASL style" system idiom where domains expose hooks to the outside world and defined terminators that represent external service calls. A logically separate unit will stitch these domains together. This separate unit may be generated an simply consist of mapping of method calls on a single target, however the design shall allow for flexibility to implement this mapping by hand so that domains may be easily deployed anywhere.
+This work will introduce the "MASL style" system idiom where domains
+expose hooks to the outside world and defined terminators that represent
+external service calls. A logically separate unit will stitch these
+domains together. This separate unit may be generated an simply consist of
+mapping of method calls on a single target, however the design shall allow
+for flexibility to implement this mapping by hand so that domains may be
+  easily deployed anywhere.
 
 ===== 4.2.2 Independent compilation and deployment of domains (components)
 
-As a natural dependency of 4.2.1 independent compilation of domains shall be supported. Currently, Ciera may only be used to generate system models made up of one or more components linked together with interfaces and the output is a single JAR that contains the whole application. While it is possible to generate each individual component as a separate application and use custom port code to link them together, this change will simplify the process and allow multi-domain models to be generated as a collection of independent JARs that may be regenerated independently and redeployed without regenerating all components.
+As a natural dependency of 4.2.1 independent compilation of domains shall
+be supported. Currently, Ciera may only be used to generate system models
+made up of one or more components linked together with interfaces and the
+output is a single JAR that contains the whole application. While it is
+possible to generate each individual component as a separate application
+and use custom port code to link them together, this change will simplify
+the process and allow multi-domain models to be generated as a collection
+of independent JARs that may be regenerated independently and redeployed
+without regenerating all components.
 
 Additional features related to independent compilation and deployment under consideration:
 - Option to run all components in one run context (thread) or separate run contexts
@@ -82,21 +176,34 @@ Additional features related to independent compilation and deployment under cons
 
 ===== 4.2.3 Additional MASL-specific features
 
-Additional features specific to MASL shall be analyzed. All core features of the action language must be supported however, some fringe features such as native timer support, type characteristics, etc must be evaluated on whether or not to include in this work.
+Additional features specific to MASL shall be analyzed. All core features
+of the action language must be supported however, some fringe features
+such as native timer support, type characteristics, etc must be evaluated
+on whether or not to include in this work.
 
-MASL-specific architecture features such as fully persistent instance populations must also be considered based on feedback from interested parties.
+MASL-specific architecture features such as fully persistent instance
+populations must also be considered based on feedback from interested
+parties.
 
 === 5 Design
 
 ==== 5.1 High level overview
 
-A new compiler in the chain shall be introduced called `tool-core-masl`. This application will combine the metamodel from Stratus and the target architecture model from Ciera core to load textual MASL and convert to Ciera and render. The output will be a set of Java sources and optionally instances of the Ciera core metamodel to be used later in the chain of model compilers (e.g. SQL instance loading/dumping or RSL templates).
+A new compiler in the chain shall be introduced called `tool-core-masl`.
+This application will combine the metamodel from Stratus and the target
+architecture model from Ciera core to load textual MASL and convert to
+Ciera and render. The output will be a set of Java sources and optionally
+instances of the Ciera core metamodel to be used later in the chain of
+model compilers (e.g. SQL instance loading/dumping or RSL templates).
 
-A new target shall be added to the Ciera Maven plugin to allow this new model compiler to be configured for a project.
+A new target shall be added to the Ciera Maven plugin to allow this new
+model compiler to be configured for a project.
 
-The Ciera target model shall be extended in a backwards compatible way to add support for additional features as needed.
+The Ciera target model shall be extended in a backwards compatible way to
+add support for additional features as needed.
 
-New model compilers may be introduced for features such as persistent instance populations if that is deemed to be a requirement.
+New model compilers may be introduced for features such as persistent
+instance populations if that is deemed to be a requirement.
 
 === 6 Work required
 
