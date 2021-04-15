@@ -2,13 +2,27 @@
 
 === 1 Abstract
 
-Ciera currently only supports xtUML/OAL input models. Support translation of MASL models to Ciera/Java target architecture.
+As of early 2021, Ciera supports xtUML/OAL input models only.  This note
+outlines the support of translation of MASL models to Ciera/Java target
+architecture.
 
 === 2 Introduction and Background
 
+Ciera is a mostly general purpose xtUML to Java model compiler with some
+architectural choices favoring its use as a model compiler model compiler.
+This means that it includes features that make it useful in the development
+of model-based model compilers.  These extra features do not detract from
+its use in vanilla or enterprise Java application development.
+
 ==== 2.1 Deployments <<dr-2>>
 
-Deployments were added a few years back to natively support in xtUML the type of system modeling used by MASL users. In this flavor of modeling, domains provide publicly available services and define a set of service "dependencies" grouped in terminators. Domains are then stitched together with a deployment which matches calls from one domain's terminator to one or more publicly available services on other domains in the system.
+As of early 2021, Ciera does not support Deployments.  Deployments were
+added to BridgePoint a few years back to natively support in xtUML the
+type of system modeling used by MASL users. In this flavor of modeling,
+domains provide publicly available services and define a set of service
+dependencies grouped in terminators.  Domains are then wired together
+with a deployment which matches calls from one domain's terminator to
+one or more publicly available services on other domains in the system.
 
 ==== 2.3 Stratus project <<dr-3>>
 
@@ -16,7 +30,9 @@ The Stratus project was conducted to load MASL models (including action language
 
 === 3 Requirements
 
-==== 3.1 Ciera shall support translating MASL models to the Ciera/Java target architecture
+==== 3.1 MASL to Ciera Translation
+Ciera shall support translating MASL models to the Ciera/Java target
+architecture.
 ===== 3.1.1 MASL translation shall support textual MASL models (no BridgePoint required)
 ===== 3.1.2 MASL translation shall support xtUML models (BridgePoint may be required)
 
