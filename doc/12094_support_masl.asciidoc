@@ -61,41 +61,41 @@ new capabilities being added to Ciera.  MASL-to-C++ is not a specification
 but may serve as "prior art" or as a "preferred embodiment" for
 corresponding new features in Ciera MASL-to-Java.
 
-==== 3.2 MASL Translation
+==== 3.3 MASL Translation
 A two (or more) phase chained translation approach is taken by Ciera.
 Initially, a source model is queried and populated into the Ciera model of
 architecture and target.  Afterwards, the target model is tranformed into
 textual Java.
 
-===== 3.2.1 MASL to Ciera Translation
+===== 3.3.1 MASL to Ciera Translation
 Ciera shall support model-to-model (M2M) translation of MASL models (from
 the OOA of MASL) into the Ciera/Java architecture target models.
 
-===== 3.2.2 Textual MASL Source
+===== 3.3.2 Textual MASL Source
 MASL-to-Java translation shall support textual MASL model source (BridgePoint
 editor not required).
 
-===== 3.2.3 MASL-idiom xtUML Source
+===== 3.3.3 MASL-idiom xtUML Source
 MASL-to-Java translation shall support xtUML model source (BridgePoint
 editor may be required).
 
-==== 3.3 Deployments
+==== 3.4 Deployments
 Support for Deployments shall be added to Ciera to generate linked Java
 runnable systems.
 
-===== 3.3.1 xtUML-OAL Deployments
+===== 3.4.1 xtUML-OAL Deployments
 Deployment support shall be added to Ciera to translate xtUML-OAL idiom
 models.
 
-===== 3.3.2 xtUML-MASL Deployments
+===== 3.4.2 xtUML-MASL Deployments
 Deployment support shall be added to Ciera to translate xtUML-MASL idiom
 models.
 
-==== 3.4 Independent Domains
+==== 3.5 Independent Domains
 Ciera shall be extended to support individual independent compilation
 of domains (components).
 
-==== 3.5 Persistence
+==== 3.6 Persistence
 Ciera supports persistence through the loading and serializing of SQL
 format files as well as supplying a 'load-API' (create/set/relate).
 
@@ -104,28 +104,28 @@ provides runtime operation primarily in-memory.  Instances are loaded at
 start-up and persisted at exit.  Experimentation has been done with
 loading/persisting at state transitions.
 
-===== 3.5.1 Persistence Profile
+===== 3.6.1 Persistence Profile
 MASL-to-Java Ciera shall persist ...
 
 NOTE:  *TBD*  EITHER in-memory OR persistent storage?  write-through?
        caching with persistence transaction chain?  class-level marking?
        attribute-level marking?
 
-==== 3.6 Referential Integrity
+==== 3.7 Referential Integrity
 Runtime referential integrity shall be supplied by MASL-to-Java Ciera.
 The level of consistency checking shall be roughly as good as the present
 MASL-to-C++ model compiler.
 
-==== 3.7 MASL-Specific Features
+==== 3.8 MASL-Specific Features
 4 Ciera shall be extended to support MASL-specific features not currently
 supported by the model compiler.
 
-===== 3.7.1 Feature by Feature Analysis
+===== 3.8.1 Feature by Feature Analysis
 Analysis shall be conducted and subsequently reviewed with key user groups
 to determine and specify this feature set.  The feature set may not
 exhaustively cover the MASL specification.  Omissions shall be documented.
 
-==== 3.8 Test Coverage
+==== 3.9 Test Coverage
 Testing of coverage and correctness shall be conducted using a set of standard
 example models.  The test model set shall be produced and reviewed as a
 collaboration with key user groups.
@@ -179,7 +179,7 @@ external service calls. A logically separate unit will wire these
 domains together. This separate unit may be generated and simply consist of
 mapping of method calls on a single target, however the design shall allow
 for flexibility to implement this mapping by hand so that domains may be
-  easily deployed anywhere.
+easily deployed anywhere.
 
 ===== 4.2.2 Independent compilation and deployment of domains (components)
 
