@@ -62,7 +62,6 @@ generate an event to the correct subtype.
 
 ==== Other
 
-- Ciera does not support transition actions bodies
 - Ciera does not support designating states as final states
 
 === Types
@@ -84,7 +83,7 @@ paradigm and does not provide any support for deployments.
 - Ciera does not honor default values on attributes (attributes are always
   initialized with the type default value)
 - Ciera does not support baseless referential attributes
-- Ciear does not support passing parameters by reference
+- Ciera does not support passing parameters by reference
 
 === Known bugs
 
