@@ -44,7 +44,14 @@ parameters is sufficient for present needs.
 
 === 5 Design
 
-==== 5.1 Outgoing Messages
+==== 5.1 Shared Classes
+
+Two components sending class instances as message parameters to one another must both
+refer, via package reference, to a shared definition of the class in question.  The Java
+class generated for each xtUML class, whether shared or not, is specialized based on the 
+component using it, creating some challenges for this work.
+
+==== 5.2 Outgoing Messages
 
 Each interface-message parameter of type `inst_ref<>` is converted to a JSON 
 string representing the attributes of the referenced instance.  
@@ -52,12 +59,13 @@ string representing the attributes of the referenced instance.
 Each interface-message parameter of type `inst_ref_set<>` is converted to a JSON
 string representing each referenced instance contained within the set.
 
-==== 5.2 Incoming Messages
+==== 5.3 Incoming Messages
 
 Upon receipt of an interface message containing a parameter of type `inst_ref<>`, 
 the JSON string representing the instance is converted into an instance of the
-relevant class and made accessible to the port-message activity via the `param`
-keyword.
+relevant class, added to the relevant collections (e.g., instance population and
+change log for the receiving component), and made accessible to the 
+port-message activity via the `param` keyword.
 
 Similarly, a parameter of type `inst_ref_set<>` is de-serialized from a JSON
 string into a collection of instances of the relevant class and made accessible 
