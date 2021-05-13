@@ -15,6 +15,20 @@ Refer to <<dr-1>> for background.
 . Support interface-message parameters of type `inst_ref_set<>`.
 . Serialize as a JSON string each instance referenced by a parameter of type
 `inst_ref<>` or `inst_ref_set<>`. 
+. The values of all application attributes and current state are passed for each 
+parameter of type `<inst_ref>`.
+. The instance population in the sending component is not affected by sending 
+one or more instances as message parameters.
+. Each instance received as a message parameter is added to the instance population
+of the receiving component.
+. Establishing associations involving received instances is the responsibility
+of the model in the receiving component.  Rationale follows:
+.. Formalizing associations is not recommended.
+.. Additional work is required to avoid passing the values of referential attributes.
+.. The values of referential attributes may be useful to the recipient regardless of 
+whether an association link is established.
+.. Only a receiving application model can know when it is appropriate to use referential 
+attribute values to establish association links between instances.    
 
 === 4 Analysis
 
