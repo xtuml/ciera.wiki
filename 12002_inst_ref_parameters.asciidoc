@@ -71,6 +71,20 @@ Similarly, a parameter of type `inst_ref_set<>` is de-serialized from a JSON
 string into a collection of instances of the relevant class and made accessible 
 to the port-message activity via the `param` keyword.
 
+==== 5.4 Approaches
+
+The following approaches for overcoming the challenges associated with the 
+specialization of shared classes have been investigated.
+
+. *Copy Constructor*  At present, the port sprouted by the component sending a message expects the version of the shared class specialized for the component that receives the message.  To make this work, the sending component must creaet a new  instance of the receiver’s version of the implementation class using an instance of the sender’s version of the class as input so that the result can be passed along to the sender’s port.  Eventually, this instance will either be serialized or sent directly to the receiver which de-serializes it if necessary and then adds the instance to the necessary collections (e.g., instance population, change log).
+.. A disadvantage of this approach is that every activity that sends a message carrying an instance must employ the idiom described above. 
+
+. *Deferred Conversion*  Instead of converting the sender’s version of the shared class to the receiver’s version within any activity that sends a message carrying an instance, modify the port surfaced by the sender to accept the sender’s version of the shared class.  It is then the responsibility of the `deserialize()` method within the receiver’s version of the shared class to return an instance of the receiver’s version of the shared class.
+.. A disadvantage of this approach is that it requires expansion of the Java interface representing the xtUML interface.  At present the (Java) interface declares a method named for each message defined by the (xtUML) interface.  A port class provides an implementation for each of these methods based on the direction the message travels. For an incoming message, a method representing the port-message activity is defined and therefore must accept the receiver’s version of the shared class.  But, in the peer port (the sender of this particular message), this same method is implemented as a message-sending method which must accept the sender’s version of the shared class.  This makes it impossible to declare, in the (Java) interface, each of these message-specific methods to accept “the right” version of the shared class.  This challenge can be overcome by expanding the Java interface to include two methods for each message defined by the xtUML interface:
+... `<msgName>_send( <params> )`
+... `<msgName>_receive( <params> )`
+.. While the approach described above seems odd at first glance, it positions the model compiler to support bidirectional messages in a future work package. 
+
 === 6 Work required
 
 ==== 6.1 Model Compiler
