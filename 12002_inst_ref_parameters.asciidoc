@@ -78,7 +78,7 @@ specialization of shared classes have been investigated.
 
 ===== 5.4.1 Copy Constructor
 
-At present, the port sprouted by the component sending a message expects the version of the shared class specialized for the component that receives the message.  To make this work, the sending component must create a new instance of the receiver’s version of the implementation class using an instance of the sender’s version of the class as input so that the result can be passed along to the sender’s port.  Eventually, this instance will either be serialized or sent directly to the receiver which de-serializes it if necessary and then adds the instance to the necessary collections (e.g., instance population, change log).
+At present, the message-sending methods in each port class declare parameters typed by the version of the shared class specialized for the component that receives the message.  To make this work, the sending component must create a new instance of the receiver’s version of the implementation class using an instance of the sender’s version of the class as input so that the result can be passed along to the sender’s port.  Eventually, this instance will either be serialized or sent directly to the receiver which de-serializes it if necessary and then adds the instance to the necessary collections (e.g., instance population, change log).
 
 A disadvantage of this approach is that every activity that sends a message carrying an instance must employ the idiom described above. 
 
