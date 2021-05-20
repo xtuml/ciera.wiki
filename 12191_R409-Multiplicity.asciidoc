@@ -1,0 +1,101 @@
+== R409 Multiplicity Should Be * on Model Inst {Class} End 
+
+=== 1 Abstract
+
+In tool-core/architecture/classes, R409 indicates that each Model Class {O_OBJ} is the basis for at most one Model Inst {Class} (i.e., generated Java class representing an xtUML modeled class). However, when two or more components reference the same modeled class via package references, and those components are referenced within a single root package and compiled, Ciera produces a component-specific Model Inst {Class} for each component referring to the shared class. Therefore, the multiplicity of R409 should be * (many, conditional) on the Model Inst {Class} end.
+There are at least 37 instances of traversals from Model Class {O_OBJ} to Model Inst {Class}.
+
+=== 2 Introduction and Background
+
+Refer to <<dr-1>> for background.
+
+=== 3 Requirements
+==== 3.1 Support Compilation of Models Using Shared Classes
+
+Enable successful compilation of a model containing two or more components 
+referring at least one common class definition via package reference.
+
+=== 4 Analysis
+
+At present, (version 2.4.0), Ciera generates invalid code when compiling a 
+model as described above in <<3 Requirements>>.  While the multiplicity of 
+R409 on the Class end is 0..1, multiple instances of Class are related to 
+each instance of O_OBJ representing a shared class referenced by two or more 
+components via package reference.  Consequently, subsequent 
+`select one...related by...->Class[R409]` statements sometimes produce the
+wrong instance of Class for the situation at hand.
+
+=== 5 Design
+
+In this section, describe in detail each section of the analysis, how the task
+will be accomplished, what technologies will be used, algorithms, etc.
+
+=== 6 Work required
+
+Elaborate on each point of the design describe how you implemented each step.
+This section breaks out the consequential work (as a numbered list) needed to
+meet the requirements specified in the Requirements section.
+
+=== 7 Implementation Comments
+
+If the design cannot be implemented as written or if it needs some
+modification, enumerate the changes to the design in this section. If there
+was no preceding design note, then this section documents any deviations from
+the implementation as presented at the pre-implementation engineering review.
+
+.Recommended Type Mapping
+[options="header"]
+|===
+| MASL type  | xtUML type recommendation
+| boolean    | Use native `boolean`
+| byte       | Create UDT with core type `integer`
+| character  | Create UDT with core type `integer`
+|===
+
+==== 7.1 Item 1
+
+[source,java]
+----
+    // java code example
+    public void clearDatabase(IProgressMonitor pm)
+    {
+        // clear the corresponding graphics-root's database
+        OoaofgraphicsUtil.clearGraphicsDatabase(rootId, pm);
+
+        Ooaofooa.getDefaultInstance().fireModelElementUnloaded(this);
+    }
+----
+
+===== 7.1.1 Example sub-item
+
+=== 8 Acceptance Test
+
+Outline all the tests that need to pass and describe the method that you
+will use to design and perform the tests.
+
+. Here is another ordered list element allowing the renderer to do the work.
+  This may be better for unit test steps that do not get explicitly referenced.
+. second one
+  .. enumerated sub first
+  .. enumerated sub second
+. third
+
+=== 9 User Documentation
+
+Describe the end user documentation that was added for this change.
+
+=== 10 Code Changes
+
+- fork/repository: your_fork/repo_name
+- branch: your_branch_name_here
+
+----
+ Put the file list here
+----
+
+=== 11 Document References
+
+In this section, list all the documents that the reader may need to refer to.
+Give the full path to reference a file.
+
+. [[dr-1]] https://support.onefact.net/issues/12191[12191 - R409 should have multiplicity * (mc) on Model Inst {Class} end]
