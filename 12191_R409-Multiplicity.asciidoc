@@ -27,8 +27,45 @@ wrong instance of Class for the situation at hand.
 
 === 5 Design
 
-In this section, describe in detail each section of the analysis, how the task
-will be accomplished, what technologies will be used, algorithms, etc.
+The following approaches have been considered.
+
+==== 5.1 Use a `where` clause
+
+The Class class is associated (across R408) with the Component Definition class, 
+indicating the particular component for which a generated class is specialized.
+The identifying attribute values for the instance of Component Definition for which 
+a transformation is executing are readily available within the context of any
+traversal from O_OBJ to Class, so these values are used in a `where` clause to 
+ensure the correct instance of Class is selected.
+
+Replace traversals of the form, 
+
+`select one...related by...->Class[R409];` with
+
+`select any...related by...->Class[R409] where ( selected.comp_name == ... and selected.comp_package == ... );`
+ 
+==== 5.2 Load data for a single component
+
+While it is possible to load data for a single component at a time, making
+the existing multiplicity of R409 correct, this approach represents a 
+substantial change to the transformation process that is central to 
+Ciera's existing approach to model compilation.
+
+==== 5.3 Add an association
+
+Add an association between O_OBJ and Class with multiplicity of 0..1 on the Class end,
+indicating the instance of Class that is transformed from an instance of O_OBJ for the 
+instance of Component Definition that is currently being transformed.  All existing 
+traversals of R409 are then converted to use this new association instead of R409.
+As each component is transformed, links for the new association are removed for the 
+previously transformed component and established for the component currently being 
+transformed.
+
+==== 5.4 Make R409 component-specific
+
+Establish and remove links for R409 as each component is transformed such that 
+existing traversals from O_OBJ to Class across this association always produce
+the right instance of Class.
 
 === 6 Work required
 
