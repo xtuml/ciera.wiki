@@ -52,11 +52,14 @@ result.
 
 ==== 5.3 Add an association
 
-Leave the multiplicity of R409 unchanged and add an association, R4xx:  Class * --- 1 O_OBJ
+Add an association, R4xx:  Class * --- 1 O_OBJ
 
 R4xx indicates all instances of Class derived from O_OBJ, so the phrases from R409 are copied
-to R4xx.  The phrases for R409 are refined to clarify that the instance of Class in question
-is the one specialized for the component currently being transformed.
+to R4xx.  
+
+The phrases for R409 are modified to clarify that the instance of Class in question
+is the one specialized for the component currently being transformed.  The association 
+is made conditional on the O_OBJ end:  Class 0..1 --- 0..1 O_OBJ.
 
 In transformClass() instead of establishing links across R409, establish links for the 
 new association, R4xx.
@@ -70,8 +73,11 @@ When a component or an activity is transformed, use the links across R4xx to est
 R409 for the component currently being transformed.  After transforming the element in question, remove
 all links across R409. 
 
-All existing traversals of R409 remain unchanged but now produce the right instance of Class even when 
-two or more components refer to the same modeled class via package reference.
+All existing traversals of R409 remain unchanged.  Those from O_OBJ to Class now produce the right instance 
+of Class even when two or more components refer to the same modeled class via package reference.  Since the 
+original intent of R409 is retained with this approach traversals across the association from Class to O_OBJ 
+remain unchanged and produce the expected result.  There is no plan to add checks for empty instance handles 
+after traversals of R409.
 
 ==== 5.4 Selected approach
 
