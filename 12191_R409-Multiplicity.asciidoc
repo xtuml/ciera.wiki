@@ -69,24 +69,86 @@ The transformation sequence is roughly:
 . translate all components (including classes defined or referenced within them)
 . translate all bodies (activities)
 
+This sequence is complicated by the recursive structure of xtUML models:
+
+* a package may contain components and packages
+* a component may contain packages and components
+
+Unsurprisingly, the transformation functions for packages and components contain direct and mutual
+recursive invocations.  A strategy for managing the links across R409 is described below, but the details
+of implementing this strategy are deferred to <<6 Work required>>.
+
 When a component or an activity is transformed, use the links across R4xx to establish links across
 R409 for the component currently being transformed.  After transforming the element in question, remove
 all links across R409. 
 
 All existing traversals of R409 remain unchanged.  Those from O_OBJ to Class now produce the right instance 
 of Class even when two or more components refer to the same modeled class via package reference.  Since the 
-original intent of R409 is retained with this approach traversals across the association from Class to O_OBJ 
+original intent of R409 is retained with this approach, traversals across the association from Class to O_OBJ 
 remain unchanged and produce the expected result.  There is no plan to add checks for empty instance handles 
 after traversals of R409.
 
 ==== 5.4 Selected approach
 
 As the approach likely to produce the smallest change-set,
-<<5.3 Add an association>> is selected.
+<<5.3 Add an association>> is selected.  
+
+To ensure the instance population adheres to the semantics 
+defined for R409, this approach is necessarily brittle, relative 
+to <<5.1 Use a `where` clause>>, in the face of changes 
+to the transformation flow and sequence.  This brittleness is 
+a result of the recursive invocations within the transformation
+functions for components and packages.  Since the recursion in 
+question is coupled to the xtUML metamodel, this approach is deemed
+acceptable and preferable because the associated change-set is likely
+to be much smaller than that for other approaches.
 
 === 6 Work required
 
-TBD
+==== 6.1 Class model in tool-core/architecture/classes
+
+Add R4xx.
+
+`Class * is basis for --- is transformed from 1 O_OBJ`
+
+Description:  Represents all generated classes for a given modeled class, including those generated from a shared class referenced by two or more components via package reference and specialized for each referring component.
+
+Modify R409.
+
+`Class 0..1 is basis for specialized for currently transforming component --- is transformed from 0..1 O_OBJ`
+
+Description:  Represents the generated class, specialized for the component currently being transformed, for a given modeled class.  Links across this association are established and removed as necessary during the transformation process to ensure that the instance population always reflects the semantics of this association.
+
+==== 6.2 Utility functions
+
+Define the following transformation utility functions within tool-core/transform:
+
+* `addR409Links( comp_name, comp_package )` 
+* `removeR409Links()`
+
+==== 6.3 Modify transformClass()
+
+Instead of establishing a link across R409, establish one across R4xx.
+
+==== 6.4 Modify transformPackage()
+
+* After the loop in which `transformClass()` is invoked, invoke `addR409Links()`.
+* After any sequence of recursive invocations of `transformPackage()`, invoke `addR409Links()`.
+Since `transformPackage()` may invoke `transformComponent()`, this is necessary to restore 
+the R409 links for the component currently being transformed.  This can be thought of as 
+popping the stack of R409 links that is created by recursive invocations of `transformPackage()' 
+and `transformComponent()`.
+
+==== 6.5 Modify transformComponent()
+
+* After any sequence of recursive invocations of `transformComponent()`, invoke `addR409Links()` for 
+the same reason mentioned above for `transformPackage()`.
+* Immediately before exiting, invoke `removeR409Links()` to eliminate all R409 links for the component
+that has just been transformed.
+
+==== 6.6 Modify @activities
+
+TBD.  Work out how to find the containing component name and package from an instance of InvocableObject.
 
 === 7 Implementation Comments
 
