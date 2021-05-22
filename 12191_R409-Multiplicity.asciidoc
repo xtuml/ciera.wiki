@@ -46,80 +46,55 @@ Replace traversals of the form,
  
 ==== 5.2 Load data for a single component
 
-While it is possible to load data for a single component at a time, making
-the existing multiplicity of R409 correct, this approach represents a 
-substantial change to the transformation process that is central to 
-Ciera's existing approach to model compilation.
+Load and transform data for a single component at a time, making the existing
+multiplicity of R409 correct.  All existing traversals of R409 then return the expected
+result.
 
 ==== 5.3 Add an association
 
-Add an association between O_OBJ and Class with multiplicity of 0..1 on the Class end,
-indicating the instance of Class that is transformed from an instance of O_OBJ for the 
-instance of Component Definition that is currently being transformed.  All existing 
-traversals of R409 are then converted to use this new association instead of R409.
-As each component is transformed, links for the new association are removed for the 
-previously transformed component and established for the component currently being 
-transformed.
+Leave the multiplicity of R409 unchanged and add an association, R4xx:  Class * --- 1 O_OBJ
 
-==== 5.4 Make R409 component-specific
+R4xx indicates all instances of Class derived from O_OBJ, so the phrases from R409 are copied
+to R4xx.  The phrases for R409 are refined to clarify that the instance of Class in question
+is the one specialized for the component currently being transformed.
 
-Establish and remove links for R409 as each component is transformed such that 
-existing traversals from O_OBJ to Class across this association always produce
-the right instance of Class.
+In transformClass() instead of establishing links across R409, establish links for the 
+new association, R4xx.
+
+The transformation sequence is roughly:
+
+. translate all components (including classes defined or referenced within them)
+. translate all bodies (activities)
+
+When a component or an activity is transformed, use the links across R4xx to establish links across
+R409 for the component currently being transformed.  After transforming the element in question, remove
+all links across R409. 
+
+All existing traversals of R409 remain unchanged but now produce the right instance of Class even when 
+two or more components refer to the same modeled class via package reference.
+
+==== 5.4 Selected approach
+
+As the approach likely to produce the smallest change-set,
+<<5.3 Add an association>> is selected.
 
 === 6 Work required
 
-Elaborate on each point of the design describe how you implemented each step.
-This section breaks out the consequential work (as a numbered list) needed to
-meet the requirements specified in the Requirements section.
+TBD
 
 === 7 Implementation Comments
 
-If the design cannot be implemented as written or if it needs some
-modification, enumerate the changes to the design in this section. If there
-was no preceding design note, then this section documents any deviations from
-the implementation as presented at the pre-implementation engineering review.
-
-.Recommended Type Mapping
-[options="header"]
-|===
-| MASL type  | xtUML type recommendation
-| boolean    | Use native `boolean`
-| byte       | Create UDT with core type `integer`
-| character  | Create UDT with core type `integer`
-|===
-
-==== 7.1 Item 1
-
-[source,java]
-----
-    // java code example
-    public void clearDatabase(IProgressMonitor pm)
-    {
-        // clear the corresponding graphics-root's database
-        OoaofgraphicsUtil.clearGraphicsDatabase(rootId, pm);
-
-        Ooaofooa.getDefaultInstance().fireModelElementUnloaded(this);
-    }
-----
-
-===== 7.1.1 Example sub-item
+TBD
 
 === 8 Acceptance Test
 
-Outline all the tests that need to pass and describe the method that you
-will use to design and perform the tests.
-
-. Here is another ordered list element allowing the renderer to do the work.
-  This may be better for unit test steps that do not get explicitly referenced.
-. second one
-  .. enumerated sub first
-  .. enumerated sub second
-. third
+Verify that test models, including at least one with two or more components referring
+to a shared class via package reference, compile successfully and produce the expected 
+code.
 
 === 9 User Documentation
 
-Describe the end user documentation that was added for this change.
+No changes to the user documentation are required.
 
 === 10 Code Changes
 
@@ -131,8 +106,5 @@ Describe the end user documentation that was added for this change.
 ----
 
 === 11 Document References
-
-In this section, list all the documents that the reader may need to refer to.
-Give the full path to reference a file.
 
 . [[dr-1]] https://support.onefact.net/issues/12191[12191 - R409 should have multiplicity * (mc) on Model Inst {Class} end]
