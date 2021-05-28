@@ -150,8 +150,13 @@ that has just been transformed.
 
 * Invocables are selected for translation in no specific order and without reference to any component definition.
 * Before cascading to the statement-level transforms, the appropriate R409 links should be transiently established for each invocable.
-* Navigation from an Invocable instance to its component definition is shown in: tool-core::transform::statement::getCompDefForStatement()
+* Navigation from an Invocable instance to its component definition is shown in: tool-core::transform::statement::getCompDefForStatement().
 * Note: as this navigation is traversed in both directions more than once, it may be worthy of an established association at creation.
+
+=== 6.7 Modify transformSQLLoader()
+
+* These are transformed on a component boundary; again, the appropriate R409 links should be in effect for each component.
+
 
 === 7 Implementation Comments
 
