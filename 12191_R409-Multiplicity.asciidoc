@@ -136,7 +136,7 @@ Instead of establishing a link across R409, establish one across R4xx.
 * After any sequence of recursive invocations of `transformPackage()`, invoke `addR409Links()`.
 Since `transformPackage()` may invoke `transformComponent()`, this is necessary to restore 
 the R409 links for the component currently being transformed.  This can be thought of as 
-popping the stack of R409 links that is created by recursive invocations of `transformPackage()' 
+popping the stack of R409 links that is created by recursive invocations of `transformPackage()` 
 and `transformComponent()`.
 
 ==== 6.5 Modify transformComponent()
@@ -148,10 +148,8 @@ that has just been transformed.
 
 ==== 6.6 Modify transformBody()
 
-* Invocables are selected for translation in no specific order and without reference to any component definition.
-* Before cascading to the statement-level transforms, the appropriate R409 links should be transiently established for each invocable.
-* Navigation from an Invocable instance to its component definition is shown in: tool-core::transform::statement::getCompDefForStatement().
-* Note: as this navigation is traversed in both directions more than once, it may be worthy of an established association at creation.
+* Invocables are selected for translation in no specific order and without reference to any component definition.  Before cascading to the statement-level transforms, the appropriate R409 links are transiently established for each instance of Invocable.
+* Navigation from an Invocable instance to its component definition is shown in: tool-core::transform::statement::getCompDefForStatement().  Since this navigation is traversed in both directions more than once, an association is added between the Invocable and Component Definition classes with links established when an instance of Invocable is created.
 
 === 6.7 Modify transformSQLLoader()
 
