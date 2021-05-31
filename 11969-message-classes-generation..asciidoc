@@ -1,0 +1,69 @@
+== 11969 message classes
+
+=== 1 Abstract
+
+This page describes the requirements and analysis for automatically generating Java classes for marked interfaces.
+These classes are needed to support Web-based messaging such as clent-server communication. 
+
+=== 2 Introduction and Background
+
+Two applications, CarPark and PilotPayroll, have been developed using Spring framework support for client-server.
+This required some measure of hand-written code. One of the more tedious tasks was the creation of a Java class to convey each 
+interface message. This is especially tedious because Spring requires that each data member have separate 'get' and 'set' methods 
+and a constructor that takes no arguments.
+Clearly, a capability could be developed which would selectively generate message classes for selected port messages.
+
+=== 3 Requirements
+
+* Provision of a means to identify those messages for which a Java message class be generated.
+* For each such message, a separate file shall be generated in a suitable package.
+* Each generated class shall be given a 'messageName' data member of type String.
+* Each message parameter shall be represented by a corresponding data member of type String.
+* Each message data member name shall be 'camelCase' formatted with a lower case initial letter.
+
+=== 4 Analysis
+
+* It must be possible for an Interface message to be associated with an output file; a change to tool-core::architecture::file. 
+    ( edit: if the classes are generated in the same package as the Port, the same package and path can be used; no change required. )
+* Marking may be used to determine which interface messages are associated with an appropriately named file.
+* An appropriate destination package may be derived from the corresponding port package information.
+* Message rendering will require templates to guide message class generation.
+* Message rendering should generate an appropriately formatted messageName attribute, derived from each parameter name.
+
+=== 5 Design
+
+* Create a mark feature "MsgClasses" which can be applied to a named Port.
+* Add Port Message class to the subtypes (R401) of File; this provides for emitting a file if marked.
+* At Port Message transform, create a file instance for each Port Message on a marked Port.
+* Copy the Port package information to the Port Message file instance, locating the emitted file.
+* Develop templates for generation of a Java class corresponding to a message
+* At Port render, for each rendered message apply newly developed templates to emit a Java class file.
+
+=== 6 Work required
+
+=== 7 Implementation Comments
+
+=== 8 Acceptance Test
+
+The Payroll application was built with suggested markings and tested with browser clients.
+
+=== 9 User Documentation
+
+Describe the end user documentation that was added for this change.
+
+=== 10 Code Changes
+
+- fork/repository: https://github.com/amullarney/ciera
+- branch: 11969_message_classes
+
+----
+ Put the file list here
+----
+
+=== 11 Document References
+
+In this section, list all the documents that the reader may need to refer to.
+Give the full path to reference a file.
+
+. [[dr-1]] https://support.onefact.net/issues/11969
+
