@@ -1,8 +1,8 @@
-== R409 Multiplicity Should Be * on Model Inst {Class} End 
+== Reusing a Class in Multiple Domains 
 
 === 1 Abstract
 
-In tool-core/architecture/classes, R409 indicates that each Model Class {O_OBJ} is the basis for at most one Model Inst {Class} (i.e., generated Java class representing an xtUML modeled class). However, when two or more components reference the same modeled class via package references, and those components are referenced within a single root package and compiled, Ciera produces a component-specific Model Inst {Class} for each component referring to the shared class. Therefore, the multiplicity of R409 should be * (many, conditional) on the Model Inst {Class} end.
+In tool-core/architecture/classes, R409 indicates that each Model Class {O_OBJ} is the basis for at most one Model Inst {Class} (i.e., generated Java class representing an xtUML modeled class). However, when two or more components reference the same modeled class via package references, and those components are referenced within a single root package and compiled, Ciera produces a component-specific Model Inst {Class} for each component referring to the shared class. Therefore, the multiplicity of R409 (0..1) on the Model Inst {Class} end is incorrect.
 There are at least 37 instances of traversals from Model Class {O_OBJ} to Model Inst {Class}.
 
 === 2 Introduction and Background
