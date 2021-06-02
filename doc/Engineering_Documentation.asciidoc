@@ -3,4 +3,4 @@
 - link:11844_Coverage[#11844 Coverage Analysis] +
 - link:12094_support_masl[#12094 Support MASL Translation] +
 - link:12002_inst_ref_parameters[#12002 inst_ref<>, inst_ref_set<> Interface-message parameters] +
-- link:12191_R409-Multiplicity[#12191 R409 should have multiplicity * on Model Inst {Class} end] +
+- link:12191_R409-Multiplicity[#12191 Reusing a class in multiple domains] +
