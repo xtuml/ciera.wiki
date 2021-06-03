@@ -26,7 +26,7 @@ It is worth mentioning that other frameworks may differ in formatting, construct
 
 === 4 Analysis
 
-* It must be possible for an Interface message to be associated with an output file; a change to tool-core::architecture::file. 
+* It must be possible for an Interface message to be associated with an output file; a change to tool-core::architecture::file. +
     ( edit: if the classes are generated in the same package as the Port, the same package and path can be used; no change required. )
 * Marking may be used to determine which interface messages are associated with an appropriately named file.
 * An appropriate destination package may be derived from the corresponding port package information.
