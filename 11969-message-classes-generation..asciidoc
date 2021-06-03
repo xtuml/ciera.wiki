@@ -10,8 +10,11 @@ These classes are needed to support Web-based messaging such as clent-server com
 Two applications, CarPark and PilotPayroll, have been developed using Spring framework support for client-server.
 This required some measure of hand-written code. One of the more tedious tasks was the creation of a Java class to convey each 
 interface message. This is especially tedious because Spring requires that each data member have separate 'get' and 'set' methods 
-and a constructor that takes no arguments.
-Clearly, a capability could be developed which would selectively generate message classes for selected port messages.
+and a constructor that takes no arguments. +
+Clearly, a capability could be developed which would selectively generate message classes for selected port messages. +
+
+Note: the requirements, below, are based upon experience with using the Spring framework as described above. +
+It is worth mentioning that other frameworks may differ in formatting, constructor parameters, etc. As needed, it may be necessary to develop additional marking to guide code generation in meeting these needs.
 
 === 3 Requirements
 
