@@ -1,0 +1,65 @@
+== 11970 message controller generation
+
+=== 1 Abstract
+
+This page describes the requirements and analysis for automatically generating Java message controllers for marked interfaces.
+
+The message controller class serves as an intermediary between the xtUML server application and the communication mechanism to the client(s). It contains a method for each port activity on a marked port. These methods handle serialization of messaging to the client and deserialization of messaging from the client to the xtUML application.
+
+This topic now subsumes SI issue 11971 which discusses the possibility of eliminating the 'shell" component which was developed to allow hand-coding the translation from deserialization of messaging from the client and invocation of port activities. When the shell component was translated, it produced an implementation .java file with 'empty' domain functions. After moving the generated code to src/main/java/.. to avoid subsequent compilation overwrite, the empty domain functions were hand-edited to bridge between message deserialization and the xtUML port invocations. +
+All of this could be accomplished without any compiler modification. With the choice to modify code generation, there is clearly an opportunity to bypass this step. +
+
+These message controller classes are needed to support Web-based messaging such as clent-server communication. +
+
+=== 2 Introduction and Background
+
+Two applications, CarPark and PilotPayroll, have been developed using Spring framework support for client-server interaction. +
+This required some measure of hand-written code. Java classes for each message were developed by hand; automation of this task is the subject of SI issue 11969. Additionally, the message controllers for each client were hand-written. It is proposed that generation of message controllers be automated. This will likely require marking to specialize message controllers for different communication mechanisms, of which Spring is just one example. Additionally, it is proposed that code generation be modified to directly invoke port activities from the generated message controller, bypassing the "shell" component work-around used in hand-coded implementation.
+
+=== 3 Requirements
+
+* Provision of a means to identify those ports for which a Java message controller class be generated.
+* As needed, provision of a means to identify which framework is targeted for communication services.
+* For each such message, a separate file shall be generated in a suitable package.
+
+=== 4 Analysis
+
+* It must be possible for an message controller to be associated with an output file.
+* Marking should be used to determine which ports are associated with an appropriately named message controller file.
+* An appropriate destination package may be derived from the corresponding port package information.
+* As needed, marking should identify which service is to be matched by the generated message controllers.
+* Message controller rendering will require templates to guide class generation.
+
+=== 5 Design
+
+* Create a mark feature which can be applied to a named Port.
+* Develop templates for generation of a Java class corresponding to a message controller.
+* At Port render, apply newly developed templates to emit a Java class file.
+
+=== 6 Work required
+
+=== 7 Implementation Comments
+
+=== 8 Acceptance Test
+
+An existing application should be built with suggested markings and tested with browser clients.
+
+=== 9 User Documentation
+
+Describe the end user documentation that was added for this change.
+
+=== 10 Code Changes
+
+----
+ Put the file list here
+----
+
+=== 11 Document References
+
+In this section, list all the documents that the reader may need to refer to.
+Give the full path to reference a file.
+
+. [[dr-1]] https://support.onefact.net/issues/11970
+. [[dr-2]] https://support.onefact.net/issues/11971
+
+
