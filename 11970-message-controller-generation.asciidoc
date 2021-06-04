@@ -15,7 +15,8 @@ These message controller classes are needed to support Web-based messaging such 
 
 Two applications, CarPark and PilotPayroll, have been developed using Spring framework support for client-server interaction. +
 This required some measure of hand-written code. Java classes for each message were developed by hand; automation of this task is the subject of SI issue 11969. +
-Additionally, the message controllers for each client were hand-written. It is proposed that generation of message controllers be automated. This will likely require marking to specialize message controllers for different communication mechanisms, of which Spring is just one example.  +  Additionally, it is proposed that code generation be modified to directly invoke port activities from the generated message controller, bypassing the "shell" component work-around used in hand-coded implementation.
+The message controllers, described above, were also hand-written for each client. It is here proposed that generation of the message controllers be automated. This will likely require marking to specialize message controllers for different communication mechanisms, of which Spring is just one example. +
+Additionally, it is proposed that code generation be modified to directly invoke port activities from the generated message controller, bypassing the "shell" component work-around used in hand-coded implementation.
 
 === 3 Requirements
 
