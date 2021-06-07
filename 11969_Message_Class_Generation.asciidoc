@@ -1,32 +1,32 @@
-== 11969 message classes
+== 11969 Message Class Generation
 
 === 1 Abstract
 
-This page describes the requirements and analysis for automatically generating Java classes for marked interfaces.
-These classes are needed to support Web-based messaging such as clent-server communication. 
+When connecting an xtUML-generated application to browser-based client it is often necessary to 
+produce a Java class for each interface message passed between the application and a client.
+This feature enables a user to mark an interface indicating that such message classes should
+be automatically generated for the interface in question. 
 
 === 2 Introduction and Background
 
-Two applications, CarPark and PilotPayroll, have been developed using Spring framework support for client-server.
-This required some measure of hand-written code. One of the more tedious tasks was the creation of a Java class to convey each 
-interface message. This is especially tedious because Spring requires that each data member have separate 'get' and 'set' methods 
-and a constructor that takes no arguments. +
-Clearly, a capability could be developed which would selectively generate message classes for selected port messages. +
+Some web frameworks, such as Spring, require a Java class for each message.  The Spring framework 
+requires each message class to define 'get' and 'set' methods for each attribute.  Manually writing
+such classes is tedious and error-prone, so this feature automates the process.
 
-Note: the requirements, below, are based upon experience with using the Spring framework as described above. +
-It is worth mentioning that other frameworks may differ in formatting, constructor parameters, etc. As needed, it may be necessary to develop additional marking to guide code generation in meeting these needs.
+Note: the requirements, below, are specific to the Spring framework. Other frameworks may differ in 
+name formatting, constructor parameters, etc.
 
 === 3 Requirements
 
-* Provision of a means to identify those messages for which a Java message class be generated.
-* For each such message, a separate file shall be generated in a suitable package.
-* Each generated class shall be given a 'messageName' data member of type String.
-* Each message parameter shall be represented by a corresponding data member of type String.
-* Each message data member name shall be 'camelCase' formatted with a lower case initial letter.
+. Provision of a means to identify those messages for which a Java message class must be generated.
+. For each such message, a separate file shall be generated in a suitable package.
+. Each generated class shall be given a 'messageName' data member of type String.
+. Each message parameter shall be represented by a corresponding data member of type String.
+. Each message data member name shall be 'camelCase' formatted with a lower case initial letter.
 
 === 4 Analysis
 
-* It must be possible for an Interface message to be associated with an output file; a change to tool-core::architecture::file. +
+. It must be possible for an Interface message to be associated with an output file; a change to tool-core::architecture::file. +
     ( edit: if the classes are generated in the same package as the Port, the same package and path can be used; no change required. )
 * Marking may be used to determine which interface messages are associated with an appropriately named file.
 * An appropriate destination package may be derived from the corresponding port package information.
