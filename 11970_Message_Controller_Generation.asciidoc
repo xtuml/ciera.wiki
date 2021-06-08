@@ -2,16 +2,20 @@
 
 === 1 Abstract
 
-This page describes the requirements and analysis for automatically generating Java message controllers for marked interfaces.
+When connecting an xtUML-generated application to a browser-based client it is often necessary to produce a message controller class that serves as an intermediary between the xtUML server application and the communication mechanism to the client(s). It contains a method for each port activity of a marked interface. These methods handle serialization of messaging to the client and deserialization of messaging from the client to the xtUML application. 
 
-The message controller class serves as an intermediary between the xtUML server application and the communication mechanism to the client(s). It contains a method for each port activity for a marked interface. These methods handle serialization of messaging to the client and deserialization of messaging from the client to the xtUML application.
-
-This topic now subsumes SI issue 11971 which discusses the possibility of eliminating the 'shell" component which was developed to allow hand-coding the translation between port activities which invoked the domain functions and the message serialization provided in the message controller. When the shell component was translated, it produced an implementation .java file with 'empty' domain functions. After moving the generated code to src/main/java/.. to avoid subsequent compilation overwrite, the empty domain functions were then hand-edited to invoke the serialization functions provided in the message controller. +
-This process was adopted because it could be accomplished without any compiler modification. Now, with the choice to modify code generation, there is clearly an opportunity to bypass this step. +
-
-These message controller classes are needed to support Web-based messaging such as clent-server communication. +
+This topic, <<dr-1>>, now subsumes <<dr-2>>. 
 
 === 2 Introduction and Background
+
+@@@ from abstract
+which discusses the possibility of eliminating the "shell" component representing the client.  
+ 
+which was developed to allow hand-coding the translation between port activities which invoked the domain functions and the message serialization provided in the message controller. When the shell component was translated, it produced an implementation .java file with 'empty' domain functions. After moving the generated code to src/main/java/.. to avoid subsequent compilation overwrite, the empty domain functions were then hand-edited to invoke the serialization functions provided in the message controller. +
+This process was adopted because it could be accomplished without any compiler modification. Now, with the choice to modify code generation, there is clearly an opportunity to bypass this step. +
+
+These message controller classes are needed to support web-based messaging such as client-server communication. +
+@@@ from abstract
 
 Two applications, CarPark and PilotPayroll, have been developed using Spring framework support for client-server interaction. +
 This required some measure of hand-written code. Java classes for each message were developed by hand; automation of this task is the subject of SI issue 11969. +
