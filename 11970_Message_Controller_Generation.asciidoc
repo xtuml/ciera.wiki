@@ -1,4 +1,4 @@
-== 11970 message controller generation
+== 11970 Message Controller Generation
 
 === 1 Abstract
 
