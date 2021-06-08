@@ -40,7 +40,7 @@ which is inconvenient and tedious to build and maintain.
 
 Serialization of interface-message parameters as JSON strings is currently supported
 for core types, and leveraging this approach for `inst_ref<>` and `inst_ref_set<>`
-parameters is sufficient for present needs. Rather than identify those classes which are 
+parameters is sufficient for present needs. Rather than identify only those classes which are 
 shared between components, it will be simpler to add methods to each class; these may be of 
 benefit in future work.
 
@@ -82,8 +82,8 @@ specialization of shared classes has been investigated.
 
 Java allows an interface definition to extend another such definition. It is proposed that every xtUML class be represented by:
 
-* (a) A component independent interface which publishes only the member accessors and any methods.
-* (b) For any component using the class, an extended component-specific interface which publishes association data.
+* A component independent interface which publishes only the member accessors and any methods.
+* For any component using the class, an extended component-specific interface which publishes association data.
 
 All component-independent interface definitions are maintained in the root package; when referenced, the fully qualified name is used. +
 Component-dependent interface definitions are maintained in the packages that declare the class - which will be a package reference in the case of classes shared by components.
