@@ -51,15 +51,15 @@ mark accepts as parameters the name of the interface definition and the path (in
 project name) to it.
 
 * Develop templates for generation of a Java class corresponding to a message.
-* At Interface.render(), when marked, for each message apply newly developed templates to emit a Java class file.
-* Use the interface file path and package as bases for emitting to a child package of the interface package.
+* At Interface.render(), when marked: for each related (R419) message apply the templates to emit a Java class file.
+* Use the Interface file path and package name as bases for emitting to a child package of the interface package.
 
 === 6 Work required
 
 === 7 Implementation Comments
 
 Branch https://github.com/amullarney/ciera/tree/Ciera11969_exploratory is an early prototype of message class generation. +
-It marks a Port rather than an Interface, generating classes into the Port implementation package - which is not appropriate. +
+It marks a Port rather than an Interface, generating classes into the Port implementation package - which is less appropriate. +
 
 === 8 Acceptance Test
 
