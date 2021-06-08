@@ -4,8 +4,8 @@
 
 When connecting an xtUML-generated application to browser-based client it is often necessary to 
 produce a Java class for each interface message passed between the application and a client.
-This feature enables a user to mark an interface indicating that such message classes should
-be automatically generated for the interface in question. 
+This feature enables a user to specify, via marking, interface messages for which a Java class must
+be generated.  
 
 === 2 Introduction and Background
 
@@ -13,30 +13,43 @@ Some web frameworks, such as Spring, require a Java class for each message.  The
 requires each message class to define 'get' and 'set' methods for each attribute.  Manually writing
 such classes is tedious and error-prone, so this feature automates the process.
 
+Refer to the hand-coded message classes within the 
+https://github.com/johnrwolfe/CarPark/tree/master/Deployment/src/main/java/deployment[CarPark Deployment project] 
+for examples.
+
 Note: the requirements, below, are specific to the Spring framework. Other frameworks may differ in 
 name formatting, constructor parameters, etc.
 
 === 3 Requirements
 
-. Provision of a means to identify those messages for which a Java message class must be generated.
-. For each such message, a separate file shall be generated in a suitable package.
-. Each generated class shall be given a 'messageName' data member of type String.
-. Each message parameter shall be represented by a corresponding data member of type String.
-. Each message data member name shall be 'camelCase' formatted with a lower case initial letter.
+. A mark specifies for which messages a Java class must be generated.
+. Each generated message class includes a `messageName` data member of type String.
+. Each message parameter is represented by a corresponding data member of type String.
+. Each data member name is formatted as `camelCase` with a lowercase initial letter.
+. A 'get' accessor is generated for each data member.
+. A 'set' accessor is generated for each data member.
+. Each 'get'/'set' accessor name is formatted as `camelCase` with a lowercase initial letter.
+For example, the accessor names for a data member named `ticketNumber` are:
+** `getTicketNumber`
+** `setTicketNumber` 
 
 === 4 Analysis
 
-. It must be possible for an Interface message to be associated with an output file; a change to tool-core::architecture::file. +
-    ( edit: if the classes are generated in the same package as the Port, the same package and path can be used; no change required. )
-* Marking may be used to determine which interface messages are associated with an appropriately named file.
-* An appropriate destination package may be derived from the corresponding port package information.
-* Message rendering will require templates to guide message class generation.
-* Message rendering should generate an appropriately formatted messageName attribute, derived from each parameter name.
+Marking is applied on an interface boundary, and a class is generated for each
+message of a marked interface.  
+
+For each marked interface, a package is created as a peer to the generated Java interface 
+representing the xtUML interface.  Message classes for the marked interface are placed 
+within this package, preventing collisions between identically named message classes 
+generated from different xtUML interface definitions which happen to contain identically
+named messages.  
 
 === 5 Design
 
-* Create a mark feature "MsgClasses" which can be applied to a named Port.
-* Add Port Message class to the subtypes (R401) of File; this provides for emitting a file if marked.
+
+
+*
+ MPort Message class to the subtypes (R401) of File; this provides for emitting a file if marked.
 * At Port Message transform, create a file instance for each Port Message on a marked Port.
 * Copy the Port package information to the Port Message file instance, locating the emitted file.
 * Develop templates for generation of a Java class corresponding to a message
