@@ -40,14 +40,16 @@ which is inconvenient and tedious to build and maintain.
 
 Serialization of interface-message parameters as JSON strings is currently supported
 for core types, and leveraging this approach for `inst_ref<>` and `inst_ref_set<>`
-parameters is sufficient for present needs.
+parameters is sufficient for present needs. Rather than identify those classes which are 
+shared between components, it will be simpler to add methods to each class; these may be of 
+benefit in future work.
 
 === 5 Design
 
 ==== 5.1 Shared Classes
 
 Two components sending class instances as message parameters to one another must both
-refer, via package reference, to a shared definition of the class in question.  T present, the Java
+refer, via package reference, to a shared definition of the class in question.  At present, the Java
 class generated for each xtUML class, whether shared or not, is specialized based on the 
 component using it, creating some challenges for this work.
 
@@ -78,35 +80,23 @@ specialization of shared classes has been investigated.
 
 ===== 5.4.1 Component-independent class interfaces
 
-Java allows an interface definition to extend another such definition. It is proposed that all xtUML classes be represented by:
+Java allows an interface definition to extend another such definition. It is proposed that every xtUML class be represented by:
 
 * (a) A component independent interface which publishes only the member accessors and any methods.
 * (b) For any component using the class, an extended component-specific interface which publishes association data.
 
 All component-independent interface definitions are maintained in the root package; when referenced, the fully qualified name is used. +
-Component-dependent interface definitions are maintained in the packages that declare the class - a package reference in the case of classes shared by components.
+Component-dependent interface definitions are maintained in the packages that declare the class - which will be a package reference in the case of classes shared by components.
 
-
-===== 5.4.2 Deferred Conversion
-
-Instead of converting the sender’s version of the shared class to the receiver’s version within any activity that sends a message carrying an instance, modify the port surfaced by the sender to accept the sender’s version of the shared class.  It is then the responsibility of the `deserialize()` method within the receiver’s version of the shared class to return an instance of the receiver’s version of the shared class.
-
-A disadvantage of this approach is that it requires expansion of the Java interface representing the xtUML interface.  At present the Java interface declares a method named for each message defined by the xtUML interface.  Each port class provides an implementation for each of these methods based on the direction the message travels. 
-
-For an incoming message, a method representing the port-message activity is defined and therefore must accept the receiver’s version of the shared class.  But, in the peer port (the sender of this particular message), this same method is implemented as a message-sending method which must accept the sender’s version of the shared class.  
-
-This makes it impossible to declare, in the Java interface, each of these message-specific methods to accept “the right” version of the shared class.  This challenge can be overcome by expanding the Java interface to include two methods for each message defined by the xtUML interface:
-
-* `<msgName>_send( <params> )`
-* `<msgName>_receive( <params> )`
-
-While the approach described above seems odd at first glance, it positions the model compiler to support bidirectional messages in a future work package. 
 
 === 6 Work required
 
 ==== 6.1 Model Compiler
 
-NOTE: *TBD*
+Create interface definition templates to generate component-independent class interfaces, placed in the root package. +
+Add an "extends" reference to existing interface templates, referencing the fully qualified class interface. +
+Create serialization/deserialization methods for each defined class.
+
 
 ==== 6.2 Test Cases
 
