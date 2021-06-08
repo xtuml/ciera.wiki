@@ -50,21 +50,20 @@ named messages.
 mark accepts as parameters the name of the interface definition and the path (including the
 project name) to it.
 
-Alasdar:  Please update the remainder of this section and section 6.
-
-* Add Port Message class to the subtypes (R401) of File; this provides for emitting a file if marked.
-* At Port Message transform, create a file instance for each Port Message on a marked Port.
-* Copy the Port package information to the Port Message file instance, locating the emitted file.
-* Develop templates for generation of a Java class corresponding to a message
-* At Port render, for each rendered message apply newly developed templates to emit a Java class file.
+* Develop templates for generation of a Java class corresponding to a message.
+* At Interface.render(), when marked, for each message apply newly developed templates to emit a Java class file.
+* Use the interface file path and package as bases for emitting to a child package of the interface package.
 
 === 6 Work required
 
 === 7 Implementation Comments
 
+Branch https://github.com/amullarney/ciera/tree/Ciera11969_exploratory is an early prototype of message class generation. +
+It marks a Port rather than an Interface, generating classes into the Port implementation package - which is not appropriate. +
+
 === 8 Acceptance Test
 
-The Payroll application was built with suggested markings and tested with browser clients.
+The Payroll application should be built with suggested markings and tested with browser clients.
 
 === 9 User Documentation
 
@@ -73,7 +72,7 @@ Describe the end user documentation that was added for this change.
 === 10 Code Changes
 
 - fork/repository: https://github.com/amullarney/ciera
-- branch: 11969_message_classes
+- branch: https://github.com/amullarney/ciera/tree/Ciera11969_exploratory
 
 ----
  Put the file list here
