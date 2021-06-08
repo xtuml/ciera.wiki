@@ -2,7 +2,7 @@
 
 === 1 Abstract
 
-When connecting an xtUML-generated application to browser-based client it is often necessary to 
+When connecting an xtUML-generated application to a browser-based client it is often necessary to 
 produce a Java class for each interface message passed between the application and a client.
 This feature enables a user to specify, via marking, interface messages for which a Java class must
 be generated.  
