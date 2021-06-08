@@ -46,10 +46,13 @@ named messages.
 
 === 5 Design
 
+* Add a mark named `GenerateMessageClasses` to be applied to an interface definition.  This 
+mark accepts as parameters the name of the interface definition and the path (including the
+project name) to it.
 
+Alasdar:  Please update the remainder of this section and section 6.
 
-*
- MPort Message class to the subtypes (R401) of File; this provides for emitting a file if marked.
+* Add Port Message class to the subtypes (R401) of File; this provides for emitting a file if marked.
 * At Port Message transform, create a file instance for each Port Message on a marked Port.
 * Copy the Port package information to the Port Message file instance, locating the emitted file.
 * Develop templates for generation of a Java class corresponding to a message
