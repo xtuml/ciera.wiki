@@ -34,11 +34,15 @@ this feature modifies the generated port class accordingly.
 
 === 5 Design
 
-* Create a mark feature which can be applied to a named Interface.
-* Develop templates for generation of a Java class corresponding to a message controller.
-* At Interface.render(), if marked, apply newly developed templates to emit a Java class file.
+
+
+
 
 === 6 Work required
+
+. Add a mark named `SpringWebSocket` to be applied to a port.
+. Develop templates for generation of a Java class corresponding to a message controller.
+. Develop templates for @@@ ports...
 
 === 7 Implementation Comments
 
