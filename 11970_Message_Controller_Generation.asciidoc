@@ -16,20 +16,21 @@ for examples.
 
 The CarPark example employs a _shell component_ to represent each type of client.  This idiom minimizes the number of generated files that must be manually modified and maintained when connecting a generated application to a client without modifying the model compiler.  However, the shell component adds no value and can be eliminated once the model compiler is capable of generating message controllers.
 
-Note: the requirements, below, are specific to the Spring framework. Other frameworks may differ in name formatting, annotations, required methods, etc.
-
 === 3 Requirements
 
-* Provision of a means to identify those interfaces for which a Java message controller class be generated.
-* As needed, provision of a means to identify which framework is targeted for communication services.
-* For each such message controller, a separate file shall be generated in a package associated with the interface.
+. A mark specifies for which ports a message controller class must be generated.
+. WebSocket communication within the Spring framework is supported.
 
 === 4 Analysis
 
-* Marking should be used to determine for which interfaces a message controller file is to be generated.
-* An appropriate destination package may be derived from the corresponding interface package information.
-* As needed, marking should identify which service is to be matched by the generated message controllers.
-* Message controller rendering will require templates to guide class generation.
+Currently, only WebSocket communication within the Spring framework is supported.  
+
+Marking is applied on a port boundary, and the generated message controller class is placed 
+within the same package as the generated port class for the marked port.
+
+Eliminating the shell component requires that the generated port and message controller classes
+communicate directly with one another, so in addition to generating a message controller class
+this feature modifies the generated port class accordingly.
 
 === 5 Design
 
