@@ -34,20 +34,21 @@ this feature modifies the generated port class accordingly.
 
 === 5 Design
 
-
-
+The message controller must provide methods for handling messages outgoing from the application and inbound to the application. The Spring framework requires that an inbound message handling method be prefixed with a '@MessageMapping (/xxxx)" annotation where xxx names the message to be handled by the method. The handler method invokes the corresponding port activity in the application, extracting parameters from the received message instance. Messages originating from an application port activity invoke an outbound handler method which creates an instance of the appropriate message and invokes Spring's "convertAndSend" adding a destination identifier. The destination identifier is of the form "/topic/xxx/yyy"; a client can subscribe to topic xxx, perhaps refined by yyy to identify a particular client instance.
 
 
 === 6 Work required
 
 . Add a mark named `SpringWebSocket` to be applied to a port.
 . Develop templates for generation of a Java class corresponding to a message controller.
-. Develop templates for @@@ ports...
+. Develop a templates for both inbound and outbound message handling in the message controller.
+. Modify port templates as necessary to directly invoke the outbound message controller methods.
+. Develop a 'render message controller' operation to be invoked from the port render operation.
 
 === 7 Implementation Comments
 
-Branch https://github.com/amullarney/ciera/tree/Ciera11970_msgCtrl is a prototype of message controller generation.
-It marks a Port rather than an Interface, generating the controller in the Port implementation package, which is less appropriate.
+Branch https://github.com/amullarney/ciera/tree/Ciera11970_msgCtrl is a prototype of message controller generation. +
+It does not take the step of eliminating the shell component.
 
 === 8 Acceptance Test
 
