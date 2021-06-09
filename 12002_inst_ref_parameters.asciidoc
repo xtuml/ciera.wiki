@@ -80,14 +80,17 @@ specialization of shared classes has been investigated.
 
 ===== 5.4.1 Component-independent class interfaces
 
-Java allows an interface definition to extend another such definition. It is proposed that every xtUML class be represented by:
+Java allows an interface definition to extend another such definition. Every xtUML class is represented by:
 
-* A component independent interface which publishes only the member accessors and any methods - including serialization support.
-* For any component using the class, an extended component-specific interface which publishes association methods.
+* A component-independent interface which publishes only:
+** xtUML-model-level attribute accessors
+** xtUML-model-level operations
+** (de)serialization methods
+* An extended component-specific interface which publishes association methods. 
 
-All component-independent interface definitions are maintained in the root package. +
-Component-dependent interface definitions are maintained in the packages that declare the class - which will be a package reference in the case of classes shared by components. +
-
+Component-independent interface definitions reside in the root package. The location 
+of component-dependent interface definitions is not changed by this work.
+@@@ left off here
 All methods declared for the class in xtUML - and the serialization support - will reference the component-independent class definition. However, deserialization must create a instance of the component-dependent version into which attribute values are copied. +
 
 To allow component specific use of this instance any reference must be cast to the specific type. Any use of the class as method parameters will have been declared as a component-independent type. As implementation method signatures must match, these parameters must be defined in generated code as non-specific; they must be cast to the specific class if any component-specific behavior is invoked.
