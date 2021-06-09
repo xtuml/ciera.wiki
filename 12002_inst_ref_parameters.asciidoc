@@ -48,23 +48,23 @@ benefit in future work.
 
 ==== 5.1 Outgoing Messages
 
-Each interface-message parameter of type `inst_ref<>` is converted to a JSON 
-string representing the attributes of the referenced instance.  
+Each interface-message parameter of type `inst_ref<>` is converted, if necessary,
+to a JSON string representing the attributes of the referenced instance.  
 
-Each interface-message parameter of type `inst_ref_set<>` is converted to a JSON
-string representing each referenced instance contained within the set.
+Each interface-message parameter of type `inst_ref_set<>` is converted, if necessary,
+to a JSON string representing each referenced instance contained within the set.
 
 ==== 5.2 Incoming Messages
 
 Upon receipt of an interface message containing a parameter of type `inst_ref<>`, 
-the JSON string representing the instance is converted into an instance of the
-relevant class, added to the relevant collections (e.g., instance population and
+if necessary, the JSON string representing the instance is converted into an instance 
+of the appropriate class, added to the relevant collections (e.g., instance population and
 change log for the receiving component), and made accessible to the 
 port-message activity via the `param` keyword.
 
 Similarly, a parameter of type `inst_ref_set<>` is de-serialized from a JSON
-string into a collection of instances of the relevant class and made accessible 
-to the port-message activity via the `param` keyword.
+string (if necessary) into a collection of instances of the appropriate class 
+and made accessible to the port-message activity via the `param` keyword.
 
 ==== 5.3 Shared Classes
 
