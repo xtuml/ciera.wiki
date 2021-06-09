@@ -8,19 +8,15 @@ This topic, <<dr-1>>, now subsumes <<dr-2>>.
 
 === 2 Introduction and Background
 
-@@@ from abstract
-which discusses the possibility of eliminating the "shell" component representing the client.  
- 
-which was developed to allow hand-coding the translation between port activities which invoked the domain functions and the message serialization provided in the message controller. When the shell component was translated, it produced an implementation .java file with 'empty' domain functions. After moving the generated code to src/main/java/.. to avoid subsequent compilation overwrite, the empty domain functions were then hand-edited to invoke the serialization functions provided in the message controller. +
-This process was adopted because it could be accomplished without any compiler modification. Now, with the choice to modify code generation, there is clearly an opportunity to bypass this step. +
+Some web frameworks, such as Spring, require a message controller class to handle message traffic flowing between a server application and its clients.   Manually writing such classes is tedious and error-prone, so this feature automates the process.
 
-These message controller classes are needed to support web-based messaging such as client-server communication. +
-@@@ from abstract
+Refer to the hand-coded message controller classes within the 
+https://github.com/johnrwolfe/CarPark/tree/master/Deployment/src/main/java/deployment[CarPark Deployment project] 
+for examples.
 
-Two applications, CarPark and PilotPayroll, have been developed using Spring framework support for client-server interaction. +
-This required some measure of hand-written code. Java classes for each message were developed by hand; automation of this task is the subject of SI issue 11969. +
-The message controllers, described above, were also hand-written for each client. It is here proposed that generation of the message controllers be automated. This will likely require marking to specialize message controllers for different communication mechanisms, of which Spring is just one example. +
-Additionally, it is proposed that code generation be modified to directly invoke port activities from the generated message controller, bypassing the "shell" component work-around used in hand-coded implementation.
+The CarPark example employs a _shell component_ to represent each type of client.  This idiom minimizes the number of generated files that must be manually modified and maintained when connecting a generated application to a client without modifying the model compiler.  However, the shell component adds no value and can be eliminated once the model compiler is capable of generating message controllers.
+
+Note: the requirements, below, are specific to the Spring framework. Other frameworks may differ in name formatting, annotations, required methods, etc.
 
 === 3 Requirements
 
