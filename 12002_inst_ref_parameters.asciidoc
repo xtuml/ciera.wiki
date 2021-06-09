@@ -46,14 +46,7 @@ benefit in future work.
 
 === 5 Design
 
-==== 5.1 Shared Classes
-
-Two components sending class instances as message parameters to one another must both
-refer, via package reference, to a shared definition of the class in question.  At present, the Java
-class generated for each xtUML class, whether shared or not, is specialized based on the 
-component using it, creating some challenges for this work.
-
-==== 5.2 Outgoing Messages
+==== 5.1 Outgoing Messages
 
 Each interface-message parameter of type `inst_ref<>` is converted to a JSON 
 string representing the attributes of the referenced instance.  
@@ -61,7 +54,7 @@ string representing the attributes of the referenced instance.
 Each interface-message parameter of type `inst_ref_set<>` is converted to a JSON
 string representing each referenced instance contained within the set.
 
-==== 5.3 Incoming Messages
+==== 5.2 Incoming Messages
 
 Upon receipt of an interface message containing a parameter of type `inst_ref<>`, 
 the JSON string representing the instance is converted into an instance of the
@@ -73,14 +66,16 @@ Similarly, a parameter of type `inst_ref_set<>` is de-serialized from a JSON
 string into a collection of instances of the relevant class and made accessible 
 to the port-message activity via the `param` keyword.
 
-==== 5.4 Approaches
+==== 5.3 Shared Classes
 
-The following approach for overcoming the challenges associated with the 
-specialization of shared classes has been investigated.
+Two components sending class instances as message parameters to one another must both
+refer, via package reference, to a shared definition of the class in question.  The Java
+class generated for each xtUML class, whether shared or not, is specialized based on the 
+component using it, creating some challenges for this work.
 
-===== 5.4.1 Component-independent class interfaces
-
-Java allows an interface definition to extend another such definition. Every xtUML class is represented by:
+Java allows an interface definition to extend another such definition, so a
+component-independent interface for each xtUML class is added by this work such
+that every xtUML class is represented by:
 
 * A component-independent interface which publishes only:
 ** xtUML-model-level attribute accessors
@@ -90,11 +85,32 @@ Java allows an interface definition to extend another such definition. Every xtU
 
 Component-independent interface definitions reside in the root package. The location 
 of component-dependent interface definitions is not changed by this work.
-@@@ left off here
-All methods declared for the class in xtUML - and the serialization support - will reference the component-independent class definition. However, deserialization must create a instance of the component-dependent version into which attribute values are copied. +
 
-To allow component specific use of this instance any reference must be cast to the specific type. Any use of the class as method parameters will have been declared as a component-independent type. As implementation method signatures must match, these parameters must be defined in generated code as non-specific; they must be cast to the specific class if any component-specific behavior is invoked.
+An xtUML interface definition may be referenced by many different ports
+sprouted by many different components.  A single Java interface is generated 
+for each xtUML interface definition.  For any message carrying a parameter 
+of type `inst_ref<class>`, the component-independent interface representing 
+the class of interest must be used when declaring parameters accepted by methods
+declared within such an interface.
 
+For an xtUML port formalized by an interface, a Java class that implements the 
+relevant Java interface is generated.  Methods associated with messages carrying 
+parameters of type `inst_ref<class>` must then use the component-independent 
+interface representing the class of interest when declaring parameters of type
+`inst_ref<class>`.  
+
+To summarize, for an interface message carrying a parameter of type `inst_ref<class>`, the
+component-independent interface representing the relevant class is used to declare
+arguments for methods declared or defined within the:
+
+* Java interface representing the xtUML interface of interest
+* Java port classes representing xtUML ports formalized by the xtUML interface of interest
+
+Any method representing a port-message activity accepting a parameter of type `inst_ref<class>`, 
+defined within a port class, requires special treatment to allow component-specific use of the 
+incoming argument, which is declared using the component-independent interface representing the 
+class in question.  Whenever component-specific usage of the argument is required (e.g., invocation 
+of association methods), the argument is cast to the component-specific interface for the class.
 
 === 6 Work required
 
