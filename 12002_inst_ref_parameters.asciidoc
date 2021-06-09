@@ -82,20 +82,25 @@ specialization of shared classes has been investigated.
 
 Java allows an interface definition to extend another such definition. It is proposed that every xtUML class be represented by:
 
-* A component independent interface which publishes only the member accessors and any methods.
-* For any component using the class, an extended component-specific interface which publishes association data.
+* A component independent interface which publishes only the member accessors and any methods - including serialization support.
+* For any component using the class, an extended component-specific interface which publishes association methods.
 
-All component-independent interface definitions are maintained in the root package; when referenced, the fully qualified name is used. +
-Component-dependent interface definitions are maintained in the packages that declare the class - which will be a package reference in the case of classes shared by components.
+All component-independent interface definitions are maintained in the root package. +
+Component-dependent interface definitions are maintained in the packages that declare the class - which will be a package reference in the case of classes shared by components. +
+
+All methods declared for the class in xtUML - and the serialization support - will reference the component-independent class definition. However, deserialization must create a instance of the component-dependent version into which attribute values are copied. +
+
+To allow component specific use of this instance any reference must be cast to the specific type. Any use of the class as method parameters will have been declared as a component-independent type. As implementation method signatures must match, these parameters must be defined in generated code as non-specific; they must be cast to the specific class if any component-specific behavior is invoked.
 
 
 === 6 Work required
 
 ==== 6.1 Model Compiler
 
-Create interface definition templates to generate component-independent class interfaces, placed in the root package. +
-Add an "extends" reference to existing interface templates, referencing the fully qualified class interface. +
-Create serialization/deserialization methods for each defined class.
+Create interface definition templates to generate component-independent interfaces for all classes, placed in the root package. +
+Modify existing component-specific interface templates to extend the component-independent class interface. +
+Create serialization/deserialization methods for each component-independent (xtUML-derived) defined class. +
+Modify class references to cast to component-specific references as required. +
 
 
 ==== 6.2 Test Cases
