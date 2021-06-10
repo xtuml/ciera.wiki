@@ -80,7 +80,6 @@ that every xtUML class is represented by:
 * A component-independent interface which publishes only:
 ** xtUML-model-level attribute accessors
 ** xtUML-model-level operations
-** (de)serialization methods
 * An extended component-specific interface which publishes association methods. 
 
 Component-independent interface definitions reside in the root package. The location 
@@ -97,7 +96,9 @@ For an xtUML port formalized by an interface, a Java class that implements the
 relevant Java interface is generated.  Methods associated with messages carrying 
 parameters of type `inst_ref<class>` must then use the component-independent 
 interface representing the class of interest when declaring parameters of type
-`inst_ref<class>`.  
+`inst_ref<class>`. However, the port implementation receiving an inst_ref 
+must invoke the component-specific implementation of static deserialize in order 
+to construct the appropriate instance.
 
 To summarize, for an interface message carrying a parameter of type `inst_ref<class>`, the
 component-independent interface representing the relevant class is used to declare
@@ -118,7 +119,7 @@ of association methods), the argument is cast to the component-specific interfac
 
 . Create interface definition templates to generate component-independent interfaces for all classes, placed in the root package.
 . Modify existing component-specific interface templates to extend the component-independent class interface.
-. Create and employ templates for definition of `toString()` and `deserialize()` methods for each xtUML class.
+. Add a `toString()` and a static `deserialize()` methods to the component-specific implementations of each class.
 . Modify template for generating Java interface representing xtUML interface definition to use component-independent interface for 
 any class used as a message parameter.
 . Modify template for generating port class to use component-independent interface for any class used as a message parameter.
