@@ -177,4 +177,4 @@ changes are required.
 
 . [[dr-1]] https://support.onefact.net/issues/12002[Ciera: Support interface message parameters of type inst_ref and inst_ref_set]
 
-- https://github.com/amullarney/AdHocTests/tree/12002_base_interface - an hand-edited "proof-of-concept" for interfaces.
+. https://github.com/amullarney/AdHocTests/tree/12002_base_interface - an hand-edited "proof-of-concept" for interfaces.
