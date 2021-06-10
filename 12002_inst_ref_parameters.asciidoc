@@ -96,7 +96,7 @@ For an xtUML port formalized by an interface, a Java class that implements the
 relevant Java interface is generated.  Methods associated with messages carrying 
 parameters of type `inst_ref<class>` must then use the component-independent 
 interface representing the class of interest when declaring parameters of type
-`inst_ref<class>`. However, the port implementation receiving an inst_ref 
+`inst_ref<class>`. However, the port implementation receiving an `inst_ref<class>`
 must invoke the component-specific implementation of static deserialize in order 
 to construct the appropriate instance.
 
