@@ -4,5 +4,6 @@
 - link:11969_Message_Class_Generation[#11969 Message Class Generation] +
 - link:11970_Message_Controller_Generation[#11970 Message Controller Generation] +
 - link:12002_inst_ref_parameters[#12002 inst_ref<>, inst_ref_set<> Interface-message parameters] +
+- link:12020_Eliminate-requirement-for-formalized-associations-to-use-persistence[#12020 Persistence of unformalized associations] +
 - link:12094_support_masl[#12094 Support MASL Translation] +
 - link:12191-Reusing-a-class-in-multiple-domains[#12191 Reusing a class in multiple domains] +
