@@ -1,4 +1,4 @@
-= 12020_Eliminate requirement for formalized associations to use persistence.
+= 12020_Eliminate requirement for formalized associations to use persistence
 
 === 1 Abstract
 
