@@ -50,7 +50,7 @@ Load and transform data for a single component at a time, making the existing
 multiplicity of R409 correct.  All existing traversals of R409 then return the expected
 result.
 
-==== 5.3 Add an association
+==== 5.3 Add an association between Class and O_OBJ
 
 Add an association, R4xx:  Class * --- 1 O_OBJ
 
@@ -74,7 +74,7 @@ This sequence is complicated by the recursive structure of xtUML models:
 * a package may contain components and packages
 * a component may contain packages and components
 
-Unsurprisingly, the transformation functions for packages and components contain direct and mutual
+Unsurprisingly, the transformation functions for packages and components contain direct and mutually
 recursive invocations.  A strategy for managing the links across R409 is described below, but the details
 of implementing this strategy are deferred to <<6 Work required>>.
 
@@ -88,20 +88,33 @@ original intent of R409 is retained with this approach, traversals across the as
 remain unchanged and produce the expected result.  There is no plan to add checks for empty instance handles 
 after traversals of R409.
 
-==== 5.4 Selected approach
+==== 5.4 Add component-specific associative classes
 
-As the approach likely to produce the smallest change-set,
-<<5.3 Add an association>> is selected.  
+Change the multiplicity of R408 and R448 to many-to-many, adding
+associative classes ClassInComponent and RelationshipInComponent 
+to represent component-specific application classes and associations.
+The multiplicity of R409 remains unchanged, and the existing Class
+class then represents the generic application class.
 
-To ensure the instance population adheres to the semantics 
-defined for R409, this approach is necessarily brittle, relative 
+The generic interface for each application class is rendered from
+from Class while the component-specific interface and implementation 
+is rendered from ClassInComponent.
+
+==== 5.5 Selected approach
+
+While <<5.3 Add an association between Class and O_OBJ>> likely produces 
+the smallest change-set, it is necessarily brittle, relative 
 to <<5.1 Use a `where` clause>>, in the face of changes 
 to the transformation flow and sequence.  This brittleness is 
 a result of the recursive invocations within the transformation
 functions for components and packages.  Since the recursion in 
 question is coupled to the xtUML metamodel, this approach is deemed
-acceptable and preferable because the associated change-set is likely
-to be much smaller than that for other approaches.
+acceptable.
+
+However, <<5.4 Add component-specific associative classes>> 
+is selected because it strengthens the class models and therefore
+relies on activities that are less complex than those of 
+<<5.3 Add an association between Class and O_OBJ>>.
 
 === 6 Work required
 
