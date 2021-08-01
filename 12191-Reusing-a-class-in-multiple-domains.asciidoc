@@ -116,7 +116,7 @@ is selected because it strengthens the class models and therefore
 relies on activities that are less complex than those of 
 <<5.3 Add an association between Class and O_OBJ>>.
 
-=== 6 Work required
+=== 6 Work required for <<5.3 Add an association between Class and O_OBJ>>
 
 ==== 6.1 Class model in tool-core/architecture/classes
 
@@ -164,26 +164,44 @@ that has just been transformed.
 * Invocables are selected for translation in no specific order and without reference to any component definition.  Before cascading to the statement-level transforms, the appropriate R409 links are transiently established for each instance of Invocable.
 * Navigation from an Invocable instance to its component definition is shown in: tool-core::transform::statement::getCompDefForStatement().  Since this navigation is traversed in both directions more than once, an association is added between the Invocable and Component Definition classes with links established when an instance of Invocable is created.
 
-=== 6.7 Modify transformSQLLoader()
+==== 6.7 Modify transformSQLLoader()
 
 * These are transformed on a component boundary; again, the appropriate R409 links should be in effect for each component.
 
+=== 7 Work required for <<5.4 Add component-specific associative classes>>
 
-=== 7 Implementation Comments
+==== 7.1 Class model
+
+In tool-core::architecture::component, make the changes described above in the relevant 
+design section.
+
+==== 7.2 Operations
+
+Create tool-core::architecture::component::ClassInComponent.render() by moving all
+component-specific actions from tool-core::architecture::classes::Class.render()
+into the newly created operation.  Ensure that the modified Class.render() operation 
+renders the generic class and its interface.
+
+==== 7.3 Templates
+
+* Create tool-core::templates::class::t.classgeneric.java for the generic interface.
+* Modify tool-core::templates::class::t.class.java to extend the generic interface.
+
+=== 8 Implementation Comments
 
 TBD
 
-=== 8 Acceptance Test
+=== 9 Acceptance Test
 
 Verify that test models, including at least one with two or more components referring
 to a shared class via package reference, compile successfully and produce the expected 
 code.
 
-=== 9 User Documentation
+=== 10 User Documentation
 
 No changes to the user documentation are required.
 
-=== 10 Code Changes
+=== 11 Code Changes
 
 - fork/repository: your_fork/repo_name
 - branch: your_branch_name_here
@@ -192,6 +210,6 @@ No changes to the user documentation are required.
  Put the file list here
 ----
 
-=== 11 Document References
+=== 12 Document References
 
-. [[dr-1]] https://support.onefact.net/issues/12191[12191 - R409 should have multiplicity * (mc) on Model Inst {Class} end]
+. [[dr-1]] https://support.onefact.net/issues/12191[12191 - Reusing a class in multiple domains]
