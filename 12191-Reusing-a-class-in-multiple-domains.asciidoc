@@ -182,7 +182,16 @@ component-specific actions from tool-core::architecture::classes::Class.render()
 into the newly created operation.  Ensure that the modified Class.render() operation 
 renders the generic class and its interface.
 
-==== 7.3 Templates
+==== 7.3 Transforms
+
+* Locate all transforms that touch Class and modify as necessary to account for
+changes in the class model.
+* Locate all transforms that touch Relationship and modify as necessary to account for
+changes in the class model.
+* Modify all activities that directly access referential attributes that no longer exist
+to traverse relevant associations and access the base attributes instead.
+
+==== 7.4 Templates
 
 * Create tool-core::templates::class::t.classgeneric.java for the generic interface.
 * Modify tool-core::templates::class::t.class.java to extend the generic interface.
