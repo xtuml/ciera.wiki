@@ -48,27 +48,27 @@ benefit in future work.
 
 ==== 5.1 Outgoing Messages
 
-Each interface-message parameter of type `inst_ref<>` is converted, if necessary,
+Each interface-message parameter of type `inst_ref<>` is converted 
 to a JSON string representing the attributes of the referenced instance.  
 
-Each interface-message parameter of type `inst_ref_set<>` is converted, if necessary,
+Each interface-message parameter of type `inst_ref_set<>` is converted 
 to a JSON string representing each referenced instance contained within the set.
 
 ==== 5.2 Incoming Messages
 
-Upon receipt of an interface message containing a parameter of type `inst_ref<>`, 
-if necessary, the JSON string representing the instance is converted into an instance 
+Upon receipt of an interface message containing a parameter of type `inst_ref<>`
+the JSON string representing the instance is converted into an instance 
 of the appropriate class, added to the relevant collections (e.g., instance population and
 change log for the receiving component), and made accessible to the 
 port-message activity via the `param` keyword.
 
 Similarly, a parameter of type `inst_ref_set<>` is de-serialized from a JSON
-string (if necessary) into a collection of instances of the appropriate class 
+string into a collection of instances of the appropriate class 
 and made accessible to the port-message activity via the `param` keyword.
 
-==== 5.3 Shared Classes
+==== 5.3 Shared Classes  class- original approach:
 
-Two components sending class instances as message parameters to one another must both
+Two components sending instances as message parameters to one another must both
 refer, via package reference, to a shared definition of the class in question.  The Java
 class generated for each xtUML class, whether shared or not, is specialized based on the 
 component using it, creating some challenges for this work.
@@ -112,6 +112,24 @@ defined within a port class, requires special treatment to allow component-speci
 incoming argument, which is declared using the component-independent interface representing the 
 class in question.  Whenever component-specific usage of the argument is required (e.g., invocation 
 of association methods), the argument is cast to the component-specific interface for the class.
+
+==== 5.4 Shared Classes - revised approach:
+
+Work required for the resolution of issue 12191 has some overlap with the modifications required 
+for this issue. Issue 12191 will explicitly represent, in the architecture, the separation of the 
+component-independent definition of a class from the component-specific component-in-class representation.
+This naturally leads to the separation of Interface definitions postulated in the original approach.
+
+Also, by universal adoption of serialization for `inst_ref<>` and `inst_ref_set<>` parameters, the need 
+for declaring an incoming argument as component-independent is alleviated. Deserialization will always 
+produce a component-specific instance.
+
+Note: this requirement raised some measure of difficulty in discerning whether instance references in 
+a port activity should be component-specific, as proposed,  or component-independent.
+
+It further seems reasonable to serialize the entire message if any of the message parameters are of type 
+`inst_ref<>` or `inst_ref_set<>`. It may be easiest to evaluate this need during message transform when 
+each parameter type is being evaluated.
 
 === 6 Work required
 
