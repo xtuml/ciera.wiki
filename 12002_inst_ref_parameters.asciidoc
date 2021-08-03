@@ -139,7 +139,7 @@ the port `send()` method.
 . Create interface definition templates to generate component-independent interfaces for all classes, placed in the root package.
 . Modify existing component-specific interface templates to extend the component-independent class interface.
 . Add a `toString()` [ or, `serialize()`] and a static `deserialize()` methods to the component-specific implementations of each class. While 
-APIs exist for such transformations, generating methods by iteration over class attributes would allow for suppression of referential attributes.
+APIs exist for such transformations, generating methods by iteration over class attributes would allow for suppression of referential attributes. Also, JSON deserialization appears to need to create the target instance, but Ciera requires the constructor to be given a context.
 . Modify template for generating Java interface representing xtUML interface definition to use component-independent interface for 
 any class used as a message parameter.
 . Modify template for generating port class to use component-independent interface for any class used as a message parameter.
