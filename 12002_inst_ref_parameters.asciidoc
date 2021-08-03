@@ -129,7 +129,8 @@ a port activity should be component-specific, as proposed,  or component-indepen
 
 It further seems reasonable to serialize the entire message if any of the message parameters are of type 
 `inst_ref<>` or `inst_ref_set<>`. It may be easiest to evaluate this need during message transform when 
-each parameter type is being evaluated.
+each parameter type is being evaluated; an added attribute to `IMessage` class can indicate this choice to
+the message `send()` method.
 
 === 6 Work required
 
@@ -137,11 +138,11 @@ each parameter type is being evaluated.
 
 . Create interface definition templates to generate component-independent interfaces for all classes, placed in the root package.
 . Modify existing component-specific interface templates to extend the component-independent class interface.
-. Add a `toString()` and a static `deserialize()` methods to the component-specific implementations of each class.
+. Add a `toString()` [ or, `serialize()`] and a static `deserialize()` methods to the component-specific implementations of each class.
 . Modify template for generating Java interface representing xtUML interface definition to use component-independent interface for 
 any class used as a message parameter.
 . Modify template for generating port class to use component-independent interface for any class used as a message parameter.
-. Modify template for generating port-message-activity method to declare a transient variable using the component-specific
+. [ Not required if the revised approach is adopted:] Modify template for generating port-message-activity method to declare a transient variable using the component-specific
 interface for a class passed as a parameter to the method.  Initialize this variable using the value of the incoming parameter (which is
 declared using the component-independent interface for the class) and then use this variable for all references to the incoming
 parameter representing a message parameter of `type inst_ref<class>`.
