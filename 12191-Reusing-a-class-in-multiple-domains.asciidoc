@@ -193,6 +193,8 @@ to traverse relevant associations and access the base attributes instead.
 
 ==== 7.4 Templates
 
+* Enumerate all templates that directly access referential attributes that have been removed
+and modify them to access the base attribute instead.
 * Create tool-core::templates::class::t.classgeneric.java for the generic interface.
 * Modify tool-core::templates::class::t.class.java to extend the generic interface.
 
