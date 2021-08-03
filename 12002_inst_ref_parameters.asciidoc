@@ -7,7 +7,7 @@ not supported.  This work adds support for such parameters.
 
 === 2 Introduction and Background
 
-Refer to <<dr-1>> for background.
+Refer to <<dr-1>> and <<dr-2>> for background.
 
 === 3 Requirements
 
@@ -115,7 +115,7 @@ of association methods), the argument is cast to the component-specific interfac
 
 ==== 5.4 Shared Classes - revised approach:
 
-Work required for the resolution of issue 12191 has some overlap with the modifications required 
+Work required for the resolution of issue 12191 <<dr-2>> has some overlap with the modifications required 
 for this issue. Issue 12191 will explicitly represent, in the architecture, the separation of the 
 component-independent definition of a class from the component-specific component-in-class representation.
 This naturally leads to the separation of Interface definitions postulated in the original approach.
@@ -138,7 +138,8 @@ the message `send()` method.
 
 . Create interface definition templates to generate component-independent interfaces for all classes, placed in the root package.
 . Modify existing component-specific interface templates to extend the component-independent class interface.
-. Add a `toString()` [ or, `serialize()`] and a static `deserialize()` methods to the component-specific implementations of each class.
+. Add a `toString()` [ or, `serialize()`] and a static `deserialize()` methods to the component-specific implementations of each class. While 
+APIs exist for such transformations, generating methods by iteration over class attributes would allow for suppression of referential attributes.
 . Modify template for generating Java interface representing xtUML interface definition to use component-independent interface for 
 any class used as a message parameter.
 . Modify template for generating port class to use component-independent interface for any class used as a message parameter.
@@ -196,5 +197,6 @@ changes are required.
 === 11 Document References
 
 . [[dr-1]] https://support.onefact.net/issues/12002[Ciera: Support interface message parameters of type inst_ref and inst_ref_set]
+. [[dr-2]] https://support.onefact.net/issues/12191[Ciera: Reusing a class in multiple domains]
 
 . https://github.com/amullarney/AdHocTests/tree/12002_base_interface - an hand-edited "proof-of-concept" for interfaces.
