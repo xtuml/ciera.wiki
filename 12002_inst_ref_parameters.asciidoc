@@ -130,7 +130,7 @@ a port activity should be component-specific, as proposed,  or component-indepen
 It further seems reasonable to serialize the entire message if any of the message parameters are of type 
 `inst_ref<>` or `inst_ref_set<>`. It may be easiest to evaluate this need during message transform when 
 each parameter type is being evaluated; an added attribute to `IMessage` class can indicate this choice to
-the message `send()` method.
+the port `send()` method.
 
 === 6 Work required
 
