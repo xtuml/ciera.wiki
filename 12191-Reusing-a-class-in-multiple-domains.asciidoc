@@ -195,8 +195,8 @@ to traverse relevant associations and access the base attributes instead.
 
 * Enumerate all templates that directly access referential attributes that have been removed
 and modify them to access the base attribute instead.
-* Create tool-core::templates::class::t.classgeneric.java for the generic interface.
-* Modify tool-core::templates::class::t.class.java to extend the generic interface.
+* Create tool-core::templates::class::t.classincomponent.java for the component-specific interface.
+* Modify tool-core::templates::class::t.class.java to extend only XTumlType since the component-specific interface extends IModelInstance<> as well as this component-independent interface for the class.
 
 === 8 Implementation Comments
 
