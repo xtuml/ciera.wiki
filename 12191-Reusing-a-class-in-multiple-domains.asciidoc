@@ -107,6 +107,10 @@ association methods (selectors) for associations defined within the component.  
 interface declares attribute accessors, instance-based operations, and association methods (selectors) 
 for associations defined within the package(s) residing outside any component.
 
+To enable generation of a component-independent interface only when it is needed, a Boolean attribute
+is added to Class indicating whether this instance is defined outside a component.  This is used during
+rendering to select all instances of Class for which a component-independent interface must be generated.
+
 ==== 5.5 Selected approach
 
 While <<5.3 Add an association between Class and O_OBJ>> likely produces 
