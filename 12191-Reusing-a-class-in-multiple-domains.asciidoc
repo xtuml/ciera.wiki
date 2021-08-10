@@ -96,6 +96,10 @@ to represent component-specific application classes and associations.
 The multiplicity of R409 remains unchanged, and the existing Class
 class then represents the component-independent application class.
 
+Since an instance of StateMachine is created for each component that
+refers to a particular modeled class, StateMachine must be associated
+with ClassInComponent instead of Class across R4750.
+
 When necessary, the component-independent interface for each application class is rendered from
 from Class while the component-specific interface and implementation 
 is rendered from ClassInComponent.  For a defined within a component, the generated code is
