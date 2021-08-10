@@ -94,11 +94,18 @@ Change the multiplicity of R408 and R448 to many-to-many, adding
 associative classes ClassInComponent and RelationshipInComponent 
 to represent component-specific application classes and associations.
 The multiplicity of R409 remains unchanged, and the existing Class
-class then represents the generic application class.
+class then represents the component-independent application class.
 
-The generic interface for each application class is rendered from
+When necessary, the component-independent interface for each application class is rendered from
 from Class while the component-specific interface and implementation 
-is rendered from ClassInComponent.
+is rendered from ClassInComponent.  For a defined within a component, the generated code is
+is unchanged relative to that produced by the existing compiler.  
+
+Only classes defined outside a component require a component-independent interface.  In this 
+case the component-specific interface extends the component-independent interface and declares
+association methods (selectors) for associations defined within the component.  The component-independent
+interface declares attribute accessors, instance-based operations, and association methods (selectors) 
+for associations defined within the package(s) residing outside any component.
 
 ==== 5.5 Selected approach
 
