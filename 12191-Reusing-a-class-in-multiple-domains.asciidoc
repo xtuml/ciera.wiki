@@ -110,6 +110,9 @@ for associations defined within the package(s) residing outside any component.
 To enable generation of a component-independent interface only when it is needed, a Boolean attribute
 is added to Class indicating whether this instance is defined outside a component.  This is used during
 rendering to select all instances of Class for which a component-independent interface must be generated.
+The package hierarchy in which the relevant modeled class is defined is replicated under the root package, 
+and the component-independent interface resides within the resulting package hierarchy, outside any 
+component-specific packages.
 
 ==== 5.5 Selected approach
 
