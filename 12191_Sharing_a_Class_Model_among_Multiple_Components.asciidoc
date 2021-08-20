@@ -92,7 +92,11 @@ and modify them to access the base attribute instead.
 
 === 7 Implementation Comments
 
-TBD
+==== 7.1 Bridge Operations with OAL Activities
+
+At present, Ciera does not translate an OAL activity specified for a bridge operation (ref. <<dr-2>>).
+As part of resolving <<dr-2>> additional work related to this feature is required, and that work is 
+deferred until <<dr-2>> is addressed.
 
 === 8 Acceptance Test
 
@@ -116,3 +120,4 @@ No changes to the user documentation are required.
 === 11 Document References
 
 . [[dr-1]] https://support.onefact.net/issues/12191[12191 - Reusing a class in multiple domains]
+. [[dr-2]] https://support.onefact.net/issues/12236[12236 - OAL activity in bridge operation not translated]
