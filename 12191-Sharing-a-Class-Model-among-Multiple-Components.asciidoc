@@ -1,29 +1,40 @@
-== Reusing a Class in Multiple Domains 
+== Sharing a Class Model among Multiple Components 
 
 === 1 Abstract
 
-In tool-core/architecture/classes, R409 indicates that each Model Class {O_OBJ} is the basis for at most one Model Inst {Class} (i.e., generated Java class representing an xtUML modeled class). However, when two or more components reference the same modeled class via package references, and those components are referenced within a single root package and compiled, Ciera produces a component-specific Model Inst {Class} for each component referring to the shared class. Therefore, the multiplicity of R409 (0..1) on the Model Inst {Class} end is incorrect.
-There are at least 37 instances of traversals from Model Class {O_OBJ} to Model Inst {Class}.
+Ciera does not support sharing a class model among multiple components within the same application.  A proposed approach for adding this capability is described below.
 
 === 2 Introduction and Background
 
 Refer to <<dr-1>> for background.
 
 === 3 Requirements
-==== 3.1 Support Compilation of Models Using Shared Classes
+==== 3.1 Support Compilation of Applications Using Shared Class Models
 
-Enable successful compilation of a model containing two or more components 
-referring at least one common class definition via package reference.
+Enable successful compilation of an application containing two or more components 
+referring to at least one common class model via package reference.  Throughout this
+section the term "shared" refers to model elements defined within a package referred 
+to by two or more components.  Supported aspects for a component referring to a shared
+class model via package reference include:
+
+. Import a shared class and establish an association between it and a class defined within the component
+. Import shared classes and establish associations between them
+. Create and delete instances of shared classes
+. Read and write attributes of instances of shared classes
+. Invoke class-based and instance-based operations of shared classes
+. Establish and remove a link across any association described above
+. Generate an event to an instance of a shared class
+. Receive an event from an instance of a shared class (via pre-created
+event instance provided to the instance of a shared class as an event
+or operation parameter or an attribute value)
 
 === 4 Analysis
 
-At present, (version 2.4.0), Ciera generates invalid code when compiling a 
-model as described above in <<3 Requirements>>.  While the multiplicity of 
-R409 on the Class end is 0..1, multiple instances of Class are related to 
-each instance of O_OBJ representing a shared class referenced by two or more 
-components via package reference.  Consequently, subsequent 
-`select one...related by...->Class[R409]` statements sometimes produce the
-wrong instance of Class for the situation at hand.
+Fundamental to the Ciera architecture (as of 2.4.0) is the assumption that each class
+is defined in precisely one component.  Adding the capability to share a class model
+among multiple components invalidates this assumption, requiring some adjustments to 
+the architecture model, the transformations that populate it, and the rendering operations
+and templates that rely on it. 
 
 === 5 Design
 
