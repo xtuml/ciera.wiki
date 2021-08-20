@@ -38,69 +38,6 @@ and templates that rely on it.
 
 === 5 Design
 
-The following approaches have been considered.
-
-==== 5.1 Use a `where` clause
-
-The Class class is associated (across R408) with the Component Definition class, 
-indicating the particular component for which a generated class is specialized.
-The identifying attribute values for the instance of Component Definition for which 
-a transformation is executing are readily available within the context of any
-traversal from O_OBJ to Class, so these values are used in a `where` clause to 
-ensure the correct instance of Class is selected.
-
-Replace traversals of the form, 
-
-`select one...related by...->Class[R409];` with
-
-`select any...related by...->Class[R409] where ( selected.comp_name == ... and selected.comp_package == ... );`
- 
-==== 5.2 Load data for a single component
-
-Load and transform data for a single component at a time, making the existing
-multiplicity of R409 correct.  All existing traversals of R409 then return the expected
-result.
-
-==== 5.3 Add an association between Class and O_OBJ
-
-Add an association, R4xx:  Class * --- 1 O_OBJ
-
-R4xx indicates all instances of Class derived from O_OBJ, so the phrases from R409 are copied
-to R4xx.  
-
-The phrases for R409 are modified to clarify that the instance of Class in question
-is the one specialized for the component currently being transformed.  The association 
-is made conditional on the O_OBJ end:  Class 0..1 --- 0..1 O_OBJ.
-
-In transformClass() instead of establishing links across R409, establish links for the 
-new association, R4xx.
-
-The transformation sequence is roughly:
-
-. translate all components (including classes defined or referenced within them)
-. translate all bodies (activities)
-
-This sequence is complicated by the recursive structure of xtUML models:
-
-* a package may contain components and packages
-* a component may contain packages and components
-
-Unsurprisingly, the transformation functions for packages and components contain direct and mutually
-recursive invocations.  A strategy for managing the links across R409 is described below, but the details
-of implementing this strategy are deferred to <<6 Work required>>.
-
-When a component or an activity is transformed, use the links across R4xx to establish links across
-R409 for the component currently being transformed.  After transforming the element in question, remove
-all links across R409. 
-
-All existing traversals of R409 remain unchanged.  Those from O_OBJ to Class now produce the right instance 
-of Class even when two or more components refer to the same modeled class via package reference.  Since the 
-original intent of R409 is retained with this approach, traversals across the association from Class to O_OBJ 
-remain unchanged and produce the expected result.  There is no plan to add checks for empty instance handles 
-after traversals of R409.
-
-==== 5.4 Add component-specific associative classes
-
 Change the multiplicity of R408 and R448 to many-to-many, adding
 associative classes ClassInComponent and RelationshipInComponent 
 to represent component-specific application classes and associations.
@@ -111,103 +48,33 @@ Since an instance of StateMachine is created for each component that
 refers to a particular modeled class, StateMachine must be associated
 with ClassInComponent instead of Class across R4750.
 
-When necessary, the component-independent interface for each application class is rendered from
-from Class while the component-specific interface and implementation 
-is rendered from ClassInComponent.  For a defined within a component, the generated code is
+For a shared class, the component-independent interface for each application class is rendered from
+from Class.  The component-specific interface and implementation is unconditionally
+rendered from ClassInComponent.  For a class defined within a component, the generated code is
 is unchanged relative to that produced by the existing compiler.  
 
 Only classes defined outside a component require a component-independent interface.  In this 
 case the component-specific interface extends the component-independent interface and declares
-association methods (selectors) for associations defined within the component.  The component-independent
-interface declares attribute accessors, instance-based operations, and association methods (selectors) 
-for associations defined within the package(s) residing outside any component.  The package hierarchy 
-in which the relevant modeled class is defined is replicated under the root package, 
+association methods (selectors) for all associations.  The component-independent
+interface declares attribute accessors and instance-based operations, but no association methods (selectors). 
+The package hierarchy in which the relevant modeled class is defined is replicated under the root package, 
 and the component-independent interface resides within the resulting package hierarchy, outside any 
 component-specific packages.
 
-==== 5.5 Selected approach
+=== 6 Work Required
 
-While <<5.3 Add an association between Class and O_OBJ>> likely produces 
-the smallest change-set, it is necessarily brittle, relative 
-to <<5.1 Use a `where` clause>>, in the face of changes 
-to the transformation flow and sequence.  This brittleness is 
-a result of the recursive invocations within the transformation
-functions for components and packages.  Since the recursion in 
-question is coupled to the xtUML metamodel, this approach is deemed
-acceptable.
+==== 6.1 Class model
 
-However, <<5.4 Add component-specific associative classes>> 
-is selected because it strengthens the class models and therefore
-relies on activities that are less complex than those of 
-<<5.3 Add an association between Class and O_OBJ>>.
+In tool-core::architecture::component, make the changes described above in the design section.
 
-=== 6 Work required for <<5.3 Add an association between Class and O_OBJ>>
-
-==== 6.1 Class model in tool-core/architecture/classes
-
-Add R4xx.
-
-`Class * is basis for --- is transformed from 1 O_OBJ`
-
-Description:  Represents all generated classes for a given modeled class, including those generated from a shared class referenced by two or more components via package reference and specialized for each referring component.
-
-Modify R409.
-
-`Class 0..1 is basis for specialized for currently transforming component --- is transformed from 0..1 O_OBJ`
-
-Description:  Represents the generated class, specialized for the component currently being transformed, for a given modeled class.  Links across this association are established and removed as necessary during the transformation process to ensure that the instance population always reflects the semantics of this association.
-
-==== 6.2 Utility functions
-
-Define the following transformation utility functions within tool-core/transform:
-
-* `addR409Links( comp_name, comp_package )` 
-* `removeR409Links()`
-
-==== 6.3 Modify transformClass()
-
-Instead of establishing a link across R409, establish one across R4xx.
-
-==== 6.4 Modify transformPackage()
-
-* After the loop in which `transformClass()` is invoked, invoke `addR409Links()`.
-* After any sequence of recursive invocations of `transformPackage()`, invoke `addR409Links()`.
-Since `transformPackage()` may invoke `transformComponent()`, this is necessary to restore 
-the R409 links for the component currently being transformed.  This can be thought of as 
-popping the stack of R409 links that is created by recursive invocations of `transformPackage()` 
-and `transformComponent()`.
-
-==== 6.5 Modify transformComponent()
-
-* After any sequence of recursive invocations of `transformComponent()`, invoke `addR409Links()` for 
-the same reason mentioned above for `transformPackage()`.
-* Immediately before exiting, invoke `removeR409Links()` to eliminate all R409 links for the component
-that has just been transformed.
-
-==== 6.6 Modify transformBody()
-
-* Invocables are selected for translation in no specific order and without reference to any component definition.  Before cascading to the statement-level transforms, the appropriate R409 links are transiently established for each instance of Invocable.
-* Navigation from an Invocable instance to its component definition is shown in: tool-core::transform::statement::getCompDefForStatement().  Since this navigation is traversed in both directions more than once, an association is added between the Invocable and Component Definition classes with links established when an instance of Invocable is created.
-
-==== 6.7 Modify transformSQLLoader()
-
-* These are transformed on a component boundary; again, the appropriate R409 links should be in effect for each component.
-
-=== 7 Work required for <<5.4 Add component-specific associative classes>>
-
-==== 7.1 Class model
-
-In tool-core::architecture::component, make the changes described above in the relevant 
-design section.
-
-==== 7.2 Operations
+==== 6.2 Operations
 
 Create tool-core::architecture::component::ClassInComponent.render() by moving all
 component-specific actions from tool-core::architecture::classes::Class.render()
 into the newly created operation.  Ensure that the modified Class.render() operation 
 renders the generic class and its interface.
 
-==== 7.3 Transforms
+==== 6.3 Transforms
 
 * Locate all transforms that touch Class and modify as necessary to account for
 changes in the class model.
@@ -216,28 +83,28 @@ changes in the class model.
 * Modify all activities that directly access referential attributes that no longer exist
 to traverse relevant associations and access the base attributes instead.
 
-==== 7.4 Templates
+==== 6.4 Templates
 
 * Enumerate all templates that directly access referential attributes that have been removed
 and modify them to access the base attribute instead.
 * Create tool-core::templates::class::t.classincomponent.java for the component-specific interface.
 * Modify tool-core::templates::class::t.class.java to extend only XTumlType since the component-specific interface extends IModelInstance<> as well as this component-independent interface for the class.
 
-=== 8 Implementation Comments
+=== 7 Implementation Comments
 
 TBD
 
-=== 9 Acceptance Test
+=== 8 Acceptance Test
 
 Verify that test models, including at least one with two or more components referring
 to a shared class via package reference, compile successfully and produce the expected 
 code.
 
-=== 10 User Documentation
+=== 9 User Documentation
 
 No changes to the user documentation are required.
 
-=== 11 Code Changes
+=== 10 Code Changes
 
 - fork/repository: your_fork/repo_name
 - branch: your_branch_name_here
@@ -246,6 +113,6 @@ No changes to the user documentation are required.
  Put the file list here
 ----
 
-=== 12 Document References
+=== 11 Document References
 
 . [[dr-1]] https://support.onefact.net/issues/12191[12191 - Reusing a class in multiple domains]
