@@ -49,7 +49,7 @@ refers to a particular modeled class, StateMachine must be associated
 with ClassInComponent instead of Class across R4750.
 
 For a shared class, the component-independent interface for each application class is rendered from
-from Class.  The component-specific interface and implementation is unconditionally
+from Class.  The component-specific interface and implementation are unconditionally
 rendered from ClassInComponent.  For a class defined within a component, the generated code is
 is unchanged relative to that produced by the existing compiler.  
 
@@ -60,6 +60,20 @@ interface declares attribute accessors and instance-based operations, but no ass
 The package hierarchy in which the relevant modeled class is defined is replicated under the root package, 
 and the component-independent interface resides within the resulting package hierarchy, outside any 
 component-specific packages.
+
+A new associative association, R4001, is added between Invocable and ComponentDefinition using InvocableInComponent 
+as the associative class.  CodeBlock is then associated across R4000 to InvocableInComponent instead of directly
+to Invocable because each instance of CodeBlock is component-specific.  For Operations and AttributeDerivations, 
+a single instance of Invocable is created for each modeled element to ensure that there are no duplicates in the
+component-independent interface for the class.  For example, traversing Class->Operation[R416] must produce 
+only a single instance of Operation (a subtype of Invocable) for each modeled operation.  A corresponding instance 
+of InvocableInComponent is created for each component referring to such shared Invocables.
+
+Transforming OAL bodies is accomplished by iterating over all instances of InvocableInComponent.  The association 
+between CodeBlock and InvocableInComponent enables statements that require knowledge of the component in which they 
+reside (e.g., relate and unrelate) to find the appropriate instance of ComponentDefinition.
+
+
 
 === 6 Work Required
 
