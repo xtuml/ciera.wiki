@@ -48,15 +48,14 @@ Since an instance of StateMachine is created for each component that
 refers to a particular modeled class, StateMachine must be associated
 with ClassInComponent instead of Class across R4750.
 
-For a shared class, the component-independent interface for each application class is rendered from
+For a shared class defined outside a component, the component-independent interface is rendered from
 from Class.  The component-specific interface and implementation are unconditionally
 rendered from ClassInComponent.  For a class defined within a component, the generated code is
 is unchanged relative to that produced by the existing compiler.  
 
 Only classes defined outside a component require a component-independent interface.  In this 
-case the component-specific interface extends the component-independent interface and declares
-association methods (selectors) for all associations.  The component-independent
-interface declares attribute accessors and instance-based operations, but no association methods (selectors). 
+case the component-specific interface extends the component-independent interface. The component-independent
+interface declares no methods and acts only as a common ancestor for all component-specific renditions of the class. 
 The package hierarchy in which the relevant modeled class is defined is replicated under the root package, 
 and the component-independent interface resides within the resulting package hierarchy, outside any 
 component-specific packages.
