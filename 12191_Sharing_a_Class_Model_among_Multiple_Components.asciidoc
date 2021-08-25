@@ -38,15 +38,19 @@ and templates that rely on it.
 
 === 5 Design
 
+==== 5.1 Add ClassInComponent and RelationshipInComponent
+
+The existing Ciera architecture assumes that each instance of Class and 
+Relationship is specific to a component.  Supporting shared class models
+invalidates this assumption. 
+
 Change the multiplicity of R408 and R448 to many-to-many, adding
 associative classes ClassInComponent and RelationshipInComponent 
 to represent component-specific application classes and associations.
 The multiplicity of R409 remains unchanged, and the existing Class
-class then represents the component-independent application class.
-
-Since an instance of StateMachine is created for each component that
-refers to a particular modeled class, StateMachine must be associated
-with ClassInComponent instead of Class across R4750.
+class then represents the component-independent application class
+while the the Relationship class represents component-independent 
+associations.
 
 For a shared class defined outside a component, the component-independent interface is rendered from
 from Class.  The component-specific interface and implementation are unconditionally
@@ -59,6 +63,14 @@ interface declares no methods and acts only as a common ancestor for all compone
 The package hierarchy in which the relevant modeled class is defined is replicated under the root package, 
 and the component-independent interface resides within the resulting package hierarchy, outside any 
 component-specific packages.
+
+==== 5.2 Associate StateMachine with ClassInComponent Instead of Class
+
+Since an instance of StateMachine is created for each component that
+refers to a particular modeled class, StateMachine must be associated
+with ClassInComponent instead of Class across R4750.
+
+==== 5.3 Add InvocableInComponent and Use it for Transforming OAL Bodies
 
 A new associative association, R4001, is added between Invocable and ComponentDefinition using InvocableInComponent 
 as the associative class.  CodeBlock is then associated across R4000 to InvocableInComponent instead of directly
