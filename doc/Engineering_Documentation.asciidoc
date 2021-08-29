@@ -6,4 +6,6 @@
 - link:12002_inst_ref_parameters[#12002 inst_ref<>, inst_ref_set<> Interface-message parameters] +
 - link:12020_Eliminate-requirement-for-formalized-associations-to-use-persistence[#12020 Persistence of unformalized associations] +
 - link:12094_support_masl[#12094 Support MASL Translation] +
+- link:12099_MASL_loader_analysis[#12099 MASL loader analysis] +
+- link:12100_Ciera_MASL_support_analysis[#12100 Ciera MASL support analysis] +
 - link:12191_Sharing_a_Class_Model_among_Multiple_Components[#12191 Sharing a Class Model among Multiple Components] +
