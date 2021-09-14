@@ -38,31 +38,44 @@ and templates that rely on it.
 
 === 5 Design
 
-==== 5.1 Add ClassInComponent and RelationshipInComponent
+==== 5.1 Add ClassInComponent, RelationshipInComponent, and InvocableInComponent
 
-The existing Ciera architecture assumes that each instance of Class and 
-Relationship is specific to a component.  Supporting shared class models
-invalidates this assumption. 
+The existing Ciera architecture assumes that each instance of Class, 
+Relationship, and InvocableObject is specific to a component.  Supporting shared class models
+invalidates this assumption, so the architecture class models must be adjusted accordingly.
 
 Change the multiplicity of R408 and R448 to many-to-many, adding
 associative classes ClassInComponent and RelationshipInComponent 
 to represent component-specific application classes and associations.
+Add a new many-to-many association between InvocableObject and 
+ComponentDefitiion and a new associative class, InvocableInComponent,
+related to CodeBlock across R4000 which remains otherwise unchanged.
+
 The multiplicity of R409 remains unchanged, and the existing Class
 class then represents the component-independent application class
 while the the Relationship class represents component-independent 
 associations.
 
-For a shared class defined outside a component, the component-independent interface is rendered from
-from Class.  The component-specific interface and implementation are unconditionally
-rendered from ClassInComponent.  For a class defined within a component, the generated code is
+The terminology here may be a bit confusing.  Since the primary use case envisioned 
+is one of multiple components within the same model-compilation unit sharing one or 
+more class models defined outside _any_ component, we use "component-independent"
+to refer to generated artifacts that are independent of the components referring to 
+the shared class model.  However, it is possible that a shared class model is defined
+within a component which contains nested components referring to that shared class model.
+In this case, the generated "component-independent" artifacts are actually specific to 
+the containing component, but independent of the contained, referring components.
+
+For a shared class defined outside the component in which it is used, the component-independent 
+interface is rendered from from Class.  The component-specific interface and implementation are
+rendered from ClassInComponent.  For a class defined within the component in which it is used, the generated code is
 is unchanged relative to that produced by the existing compiler.  
 
-Only classes defined outside a component require a component-independent interface.  In this 
+Only classes defined outside the component in which they are used require a component-independent interface.  In this 
 case the component-specific interface extends the component-independent interface. The component-independent
 interface declares no methods and acts only as a common ancestor for all component-specific renditions of the class. 
 The package hierarchy in which the relevant modeled class is defined is replicated under the root package, 
-and the component-independent interface resides within the resulting package hierarchy, outside any 
-component-specific packages.
+and the component-independent interface resides within the resulting package hierarchy, outside the component-specific
+packages in which the shared class is used.
 
 ==== 5.2 Associate StateMachine with ClassInComponent Instead of Class
 
@@ -70,20 +83,34 @@ Since an instance of StateMachine is created for each component that
 refers to a particular modeled class, StateMachine must be associated
 with ClassInComponent instead of Class across R4750.
 
-==== 5.3 Add InvocableInComponent and Use it for Transforming OAL Bodies
+==== 5.3 Associate ClassSet with ClassInComponent Instead of Class
 
-A new associative association, R4001, is added between Invocable and ComponentDefinition using InvocableInComponent 
-as the associative class.  CodeBlock is then associated across R4000 to InvocableInComponent instead of directly
-to Invocable because each instance of CodeBlock is component-specific.  For Operations and AttributeDerivations, 
-a single instance of Invocable is created for each modeled element to ensure that there are no duplicates in the
-component-independent interface for the class.  For example, traversing Class->Operation[R416] must produce 
-only a single instance of Operation (a subtype of Invocable) for each modeled operation.  A corresponding instance 
-of InvocableInComponent is created for each component referring to such shared Invocables.
+Each instance of ClassSet contains a set of component-specific class instances, 
+so it is associated with ClassInComponent instead of Class.
 
-Transforming OAL bodies is accomplished by iterating over all instances of InvocableInComponent.  The association 
-between CodeBlock and InvocableInComponent enables statements that require knowledge of the component in which they 
+==== 5.4 Use InvocableInComponent for Transforming OAL Bodies
+
+Since each instance of CodeBlock is component-specific, this class is associated with
+InvocableInComponent across R4000.  Transforming OAL bodies is accomplished by iterating 
+over all instances of InvocableInComponent.  The association between CodeBlock and InvocableInComponent 
+enables statements that require knowledge of the component in which they 
 reside (e.g., relate and unrelate) to find the appropriate instance of ComponentDefinition.
 
+==== 5.5 Extend Type System
+
+The type system is modified to support references to and resolution of component-independent class types 
+as well as component-specific class types and class set types.  
+
+A new subtype of Type, ComponentSpecificType, is added, with ComponentInClass and ClassSet as subtypes.
+Two new associations are added to the type class model, one indicating the defining component for a 
+component-specific type and another indicating the referring component for each unresolved type.
+
+Most existing callers requesting a type reference remain unchanged except for the need to pass the instance of ComponentDefinition within which the reference is being added.  For the cases in which a reference to a 
+component-independent class type is required, a new operation is provided.  
+
+Type::Resolve() is invoked to resolve built-in, enumerated, and user-defined types while 
+ComponentSpecificType::resolve() is used for resolving ClassSet and ClassInComponent types.
+A new operation is added to Type for resolving component-independent class types.
 
 
 === 6 Work Required
