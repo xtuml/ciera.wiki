@@ -56,6 +56,11 @@ class then represents the component-independent application class
 while the the Relationship class represents component-independent 
 associations.
 
+Since Class and Relationship are no longer component-specific, the referential attributes 
+formalizing associations between ComponentDefinition and these classes are removed from
+their identifiers, which has a ripple effect on all classes formalizing associations 
+with Class and Relationship using the identifiers for these two classes.
+
 The terminology here may be a bit confusing.  Since the primary use case envisioned 
 is one of multiple components within the same model-compilation unit sharing one or 
 more class models defined outside _any_ component, we use "component-independent"
@@ -117,30 +122,27 @@ A new operation is added to Type for resolving component-independent class types
 
 ==== 6.1 Class model
 
-In tool-core::architecture::component, make the changes described above in the design section.
+Effect the necessary changes within the following class models in tool-core:
+* classes
+* component
+* file (add ClassInComponent as a subtype of File)
+* invocable
+* statemachine
+* type
 
-==== 6.2 Operations
+==== 6.2 Transforms
 
-Create tool-core::architecture::component::ClassInComponent.render() by moving all
-component-specific actions from tool-core::architecture::classes::Class.render()
-into the newly created operation.  Ensure that the modified Class.render() operation 
-renders the generic class and its interface.
+* Modify existing transforms affected by changes to class models.  Note that all activities
+accessing referential attributes that no longer exist must be modified to access the base
+attribute instead.
+* Add new function, ::transformClassInComponent.
 
-==== 6.3 Transforms
-
-* Locate all transforms that touch Class and modify as necessary to account for
-changes in the class model.
-* Locate all transforms that touch Relationship and modify as necessary to account for
-changes in the class model.
-* Modify all activities that directly access referential attributes that no longer exist
-to traverse relevant associations and access the base attributes instead.
-
-==== 6.4 Templates
+==== 6.3 Templates
 
 * Enumerate all templates that directly access referential attributes that have been removed
-and modify them to access the base attribute instead.
-* Create tool-core::templates::class::t.classincomponent.java for the component-specific interface.
-* Modify tool-core::templates::class::t.class.java to extend only XTumlType since the component-specific interface extends IModelInstance<> as well as this component-independent interface for the class.
+and modify them to access a local variable containing the necessary data instead.
+* Add new templates and modify existing ones as necessary to render both component-independent and 
+component-specific class interfaces as well as a component-specific implementation of each modeled class.
 
 === 7 Implementation Comments
 
