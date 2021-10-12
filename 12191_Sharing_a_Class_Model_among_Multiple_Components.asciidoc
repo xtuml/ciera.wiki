@@ -117,6 +117,21 @@ Type::Resolve() is invoked to resolve built-in, enumerated, and user-defined typ
 ComponentSpecificType::resolve() is used for resolving ClassSet and ClassInComponent types.
 A new operation is added to Type for resolving component-independent class types.
 
+==== 5.6 Support Utilities (EEs) in Shared Packages
+
+A pattern similar to that of Class and ClassInComponent already exists with Utility and UtilityReference,
+so it is exploited to support a Utility defined within a shared package which is referred to via package
+reference by two or more components.  
+
+Utility and UtilityFunction are treated as component-independent classes with a single instance created
+for each EE and bridge operation respectively in the system.  Similar to the approach used for ClassInComponent,
+rendering of generated code for each EE in the system is now done by UtilityReference::render().  Utility is 
+replaced by UtilityReference as a subtype of File.
+
+As part of this work, an OAL body associated with a bridge operation is now translated (ref. https://support.onefact.net/issues/12236).
+
+
+
 
 === 6 Work Required
 
