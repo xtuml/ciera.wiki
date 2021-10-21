@@ -182,6 +182,10 @@ No changes to the user documentation are required.
 - fork/repository: your_fork/repo_name
 - branch: your_branch_name_here
 
+==== 10.1 Files changed due to metamodel update - no functional change.
+* tool-core/architecture/application/Application/Application.xtuml
+ 
+
 ----
  Put the file list here
 ----
