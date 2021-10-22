@@ -184,8 +184,17 @@ No changes to the user documentation are required.
 
 ==== 10.1 Files changed due to metamodel update - no functional change.
 * tool-core/architecture/application/Application/Application.xtuml
- 
+* tool-core/architecture/application/Application/Component Instantiation/Component Instantiation.xtuml
+* tool-core/architecture/component/Cardinality Check/Cardinality Check.xtuml
 
+
+* tool-core/architecture/statement/While/While.xtuml
+* tool-core/architecture/type/Enumerator/Enumerator.xtuml
+* tool-core/compiler/ciera/ciera.xtuml
+* tool-core/compiler/gen/gen.xtuml
+* tool-core/io.ciera.tool/io.ciera.tool.xtuml
+* tool-core/io.ciera.tool/core/core.xtuml
+* tool-core/io.ciera.tool/core/compiler/compiler.xtuml
 ----
  Put the file list here
 ----
