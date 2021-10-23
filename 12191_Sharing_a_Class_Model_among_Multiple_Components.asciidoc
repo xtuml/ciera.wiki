@@ -117,6 +117,9 @@ Type::Resolve() is invoked to resolve built-in, enumerated, and user-defined typ
 ComponentSpecificType::resolve() is used for resolving ClassSet and ClassInComponent types.
 A new operation is added to Type for resolving component-independent class types.
 
+As some types may now have component-dependent variants, adding type import directives to a file must ensure that the correct variant - if there is one - is selected.
+Accordingly, the various subtypes of file are given an optional deferred operation which determines whether the file subtype has relevance to the component being processed and it is, therefore, appropriate to import the proffered type.
+
 ==== 5.6 Support Utilities (EEs) in Shared Packages
 
 A pattern similar to that of Class and ClassInComponent already exists with Utility and UtilityReference,
@@ -125,9 +128,9 @@ reference by two or more components.
 
 Utility and UtilityFunction are treated as component-independent classes with a single instance created
 for each EE and bridge operation respectively in the system.  Similar to the approach used for ClassInComponent,
-rendering of generated code for each EE in the system is now done by UtilityReference::render().  Utility is 
-replaced by UtilityReference as a subtype of File.
-
+rendering of generated code for each EE in the system is now done by UtilityInComponent::render().  Utility is 
+replaced by UtilityInComponent (renamed from UtilityReference) as a subtype of File. UtilityInComponent denotes that the definition of a Utility has been encountered in a package within the component. A separate association denotes that a component merely invokes one or more Utility operations, which is required rendering the appropriate utility initialization for the component.
+ 
 As part of this work, an OAL body associated with a bridge operation is now translated (ref. https://support.onefact.net/issues/12236).
 
 
@@ -139,8 +142,8 @@ As part of this work, an OAL body associated with a bridge operation is now tran
 
 Effect the necessary changes within the following class models in tool-core:
 * classes
-* component
-* file (add ClassInComponent as a subtype of File)
+* component (rework Utility, UtilityInComponent; add Utility-Component association)
+* file (add ClassInComponent as a subtype of File; replace Utility with UtilityInComponent subtype; add knowsComponent deferred operation)
 * invocable
 * statemachine
 * type
@@ -184,21 +187,8 @@ No changes to the user documentation are required.
 
 ==== 10.1 Files changed due to metamodel update - no functional change:
 * tool-core/architecture/application/Application/Application.xtuml
-* tool-core/architecture/application/Application/Component Instantiation/Component Instantiation.xtuml
-* tool-core/architecture/component/Cardinality Check/Cardinality Check.xtuml
-
-
-* tool-core/architecture/statement/While/While.xtuml
-* tool-core/architecture/type/Enumerator/Enumerator.xtuml
-* tool-core/compiler/ciera/ciera.xtuml
-* tool-core/compiler/gen/gen.xtuml
-* tool-core/io.ciera.tool/io.ciera.tool.xtuml
-* tool-core/io.ciera.tool/core/core.xtuml
-* tool-core/io.ciera.tool/core/compiler/compiler.xtuml
-
-==== 10.2 Files which appear in 'compare with' with but have no apparent change:
-
-
+* tool-core/architecture/file/GeneralFile/GeneralFile.xtuml
+* tool-core/architecture/type/UserDefinedType/UserDefinedType.xtuml
 
 === 11 Document References
 
