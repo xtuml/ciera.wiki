@@ -182,7 +182,7 @@ No changes to the user documentation are required.
 - fork/repository: your_fork/repo_name
 - branch: your_branch_name_here
 
-==== 10.1 Files changed due to metamodel update - no functional change.
+==== 10.1 Files changed due to metamodel update - no functional change:
 * tool-core/architecture/application/Application/Application.xtuml
 * tool-core/architecture/application/Application/Component Instantiation/Component Instantiation.xtuml
 * tool-core/architecture/component/Cardinality Check/Cardinality Check.xtuml
@@ -195,9 +195,10 @@ No changes to the user documentation are required.
 * tool-core/io.ciera.tool/io.ciera.tool.xtuml
 * tool-core/io.ciera.tool/core/core.xtuml
 * tool-core/io.ciera.tool/core/compiler/compiler.xtuml
-----
- Put the file list here
-----
+
+==== 10.2 Files which appear in 'compare with' with but have no apparent change:
+
+
 
 === 11 Document References
 
