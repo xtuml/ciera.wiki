@@ -142,10 +142,15 @@ As part of this work, an OAL body associated with a bridge operation is now tran
 
 Effect the necessary changes within the following class models in tool-core:
 * classes
+
 * component (rework Utility, UtilityInComponent; add Utility-Component association)
+
 * file (add ClassInComponent as a subtype of File; replace Utility with UtilityInComponent subtype; add knowsComponent deferred operation)
+
 * invocable
+
 * statemachine
+
 * type
 
 ==== 6.2 Transforms
