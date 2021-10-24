@@ -141,7 +141,8 @@ As part of this work, an OAL body associated with a bridge operation is now tran
 ==== 6.1 Class model
 
 Effect the necessary changes within the following class models in tool-core:
-* classes
+
+* classes (relate InstanceSelector to ClassInComponent)
 
 * component (rework Utility, UtilityInComponent; add Utility-Component association)
 
@@ -151,7 +152,7 @@ Effect the necessary changes within the following class models in tool-core:
 
 * statemachine
 
-* type
+* type (add component-dependent types)
 
 ==== 6.2 Transforms
 
