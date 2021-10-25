@@ -41,15 +41,19 @@ and templates that rely on it.
 ==== 5.1 Add ClassInComponent, RelationshipInComponent, and InvocableInComponent
 
 The existing Ciera architecture assumes that each instance of Class, 
-Relationship, and InvocableObject is specific to a component.  Supporting shared class models
+Relationship, and InvocableObject is specific to a single component.  Supporting shared class models
 invalidates this assumption, so the architecture class models must be adjusted accordingly.
 
 Change the multiplicity of R408 and R448 to many-to-many, adding
 associative classes ClassInComponent and RelationshipInComponent 
 to represent component-specific application classes and associations.
 Add a new many-to-many association between InvocableObject and 
-ComponentDefitiion and a new associative class, InvocableInComponent,
+ComponentDefinition and a new associative class, InvocableInComponent,
 related to CodeBlock across R4000 which remains otherwise unchanged.
+
+As associations may appear in the context of multiple components, the selector structure which supports 
+implementation must change. Selectors become component-specific: Instance Selectors relate to ClassInComponent; 
+Set Selectors relate to Inst Set, which is now a set of ClassInComponent instances.
 
 The multiplicity of R409 remains unchanged, and the existing Class
 class then represents the component-independent application class
@@ -134,8 +138,6 @@ replaced by UtilityInComponent (renamed from UtilityReference) as a subtype of F
 As part of this work, an OAL body associated with a bridge operation is now translated (ref. https://support.onefact.net/issues/12236).
 
 
-
-
 === 6 Work Required
 
 ==== 6.1 Class model
@@ -173,8 +175,8 @@ component-specific class interfaces as well as a component-specific implementati
 ==== 7.1 Bridge Operations with OAL Activities
 
 At present, Ciera does not translate an OAL activity specified for a bridge operation (ref. <<dr-2>>).
-As part of resolving <<dr-2>> additional work related to this feature is required, and that work is 
-deferred until <<dr-2>> is addressed.
+As part of the work involved in this issue necessitated adding InvocableInComponent as a means of supporting component-specific 
+versions of defined Utilities, the opportunity was taken to associate a body with the transformed Utility.
 
 === 8 Acceptance Test
 
