@@ -9,3 +9,4 @@
 - link:12099_MASL_loader_analysis[#12099 MASL loader analysis] +
 - link:12100_Ciera_MASL_support_analysis[#12100 Ciera MASL support analysis] +
 - link:12191_Sharing_a_Class_Model_among_Multiple_Components[#12191 Sharing a Class Model among Multiple Components] +
+- link:12287_Port_Message_Parameters[#12287 Port Message Parameters] +
