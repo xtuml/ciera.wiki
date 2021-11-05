@@ -143,67 +143,35 @@ utility initialization for the component.
  
 As part of this work, an OAL body associated with a bridge operation is now translated (ref. <<dr-2>>).
 
-=== 6 Work Required
+=== 6 Implementation Comments
 
-==== 6.1 Class model
-
-Effect the necessary changes within the following class models in tool-core:
-
-* classes (relate InstanceSelector to ClassInComponent)
-
-* component (rework Utility, UtilityInComponent; add Utility-Component association)
-
-* file (add ClassInComponent as a subtype of File; replace Utility with UtilityInComponent subtype; add knowsComponent deferred operation)
-
-* invocable
-
-* statemachine
-
-* type (add component-dependent types)
-
-==== 6.2 Transforms
-
-* Modify existing transforms affected by changes to class models.  Note that all activities
-accessing referential attributes that no longer exist must be modified to access the base
-attribute instead.
-* Add new function, ::transformClassInComponent.
-
-==== 6.3 Templates
-
-* Enumerate all templates that directly access referential attributes that have been removed
-and modify them to access a local variable containing the necessary data instead.
-* Add new templates and modify existing ones as necessary to render both component-independent and 
-component-specific class interfaces as well as a component-specific implementation of each modeled class.
-
-=== 7 Implementation Comments
-
-==== 7.1 Bridge Operations with OAL Activities
+==== 6.1 Bridge Operations with OAL Activities
 
 At present, Ciera does not translate an OAL activity specified for a bridge operation (ref. <<dr-2>>).
 As part of the work involved in this issue necessitated adding InvocableInComponent as a means of supporting component-specific 
 versions of defined Utilities, the opportunity was taken to associate a body with the transformed Utility.
 
-=== 8 Acceptance Test
+=== 7 Acceptance Test
 
 Verify that test models, including at least one with two or more components referring
 to a shared class via package reference, compile successfully and produce the expected 
 code.
 
-=== 9 User Documentation
+=== 8 User Documentation
 
 No changes to the user documentation are required.
 
-=== 10 Code Changes
+=== 9 Code Changes
 
 - fork/repository: your_fork/repo_name
 - branch: your_branch_name_here
 
-==== 10.1 Files changed due to metamodel update - no functional change:
+==== 9.1 Files changed due to metamodel update - no functional change:
 * tool-core/architecture/application/Application/Application.xtuml
 * tool-core/architecture/file/GeneralFile/GeneralFile.xtuml
 * tool-core/architecture/type/UserDefinedType/UserDefinedType.xtuml
 
-=== 11 Document References
+=== 10 Document References
 
 . [[dr-1]] https://support.onefact.net/issues/12191[12191 - Reusing a class in multiple domains]
 . [[dr-2]] https://support.onefact.net/issues/12236[12236 - OAL activity in bridge operation not translated]
