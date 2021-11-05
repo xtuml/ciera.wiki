@@ -2,7 +2,7 @@
 
 === 1 Abstract
 
-Ciera does not support sharing a class model among multiple components within the same application.  A proposed approach for adding this capability is described below.
+Ciera does not support sharing a class model among multiple components within the same application.  An approach for adding this capability is described below.
 
 === 2 Introduction and Background
 
@@ -19,10 +19,10 @@ class model via package reference include:
 
 . Import a shared class and establish an association between it and a class defined within the component
 . Import shared classes and establish associations between them
+. Establish and remove a link across any association described above
 . Create and delete instances of shared classes
 . Read and write attributes of instances of shared classes
 . Invoke class-based and instance-based operations of shared classes
-. Establish and remove a link across any association described above
 . Generate an event to an instance of a shared class
 . Receive an event from an instance of a shared class (via pre-created
 event instance provided to the instance of a shared class as an event
@@ -32,7 +32,7 @@ or operation parameter or an attribute value)
 
 Fundamental to the Ciera architecture (as of 2.4.0) is the assumption that each class
 is defined in precisely one component.  Adding the capability to share a class model
-among multiple components invalidates this assumption, requiring some adjustments to 
+among multiple components invalidates this assumption, requiring significant adjustments to 
 the architecture model, the transformations that populate it, and the rendering operations
 and templates that rely on it. 
 
@@ -53,7 +53,7 @@ related to CodeBlock across R4000 which remains otherwise unchanged.
 
 As associations may appear in the context of multiple components, the selector structure which supports 
 implementation must change. Selectors become component-specific: Instance Selectors relate to ClassInComponent; 
-Set Selectors relate to Inst Set, which is now a set of ClassInComponent instances.
+Set Selectors relate to ClassSet, which is now a set of ClassInComponent instances.
 
 The multiplicity of R409 remains unchanged, and the existing Class
 class then represents the component-independent application class
@@ -121,8 +121,11 @@ Type::Resolve() is invoked to resolve built-in, enumerated, and user-defined typ
 ComponentSpecificType::resolve() is used for resolving ClassSet and ClassInComponent types.
 A new operation is added to Type for resolving component-independent class types.
 
-As some types may now have component-dependent variants, adding type import directives to a file must ensure that the correct variant - if there is one - is selected.
-Accordingly, the various subtypes of file are given an optional deferred operation which determines whether the file subtype has relevance to the component being processed and it is, therefore, appropriate to import the proffered type.
+As some types may now have component-dependent variants, adding type import directives 
+to a file must ensure that the correct variant - if there is one - is selected.
+Accordingly, the various subtypes of file are given an optional deferred operation which 
+determines whether the file subtype has relevance to the component being processed and it is, 
+therefore, appropriate to import the proffered type.
 
 ==== 5.6 Support Utilities (EEs) in Shared Packages
 
@@ -133,10 +136,12 @@ reference by two or more components.
 Utility and UtilityFunction are treated as component-independent classes with a single instance created
 for each EE and bridge operation respectively in the system.  Similar to the approach used for ClassInComponent,
 rendering of generated code for each EE in the system is now done by UtilityInComponent::render().  Utility is 
-replaced by UtilityInComponent (renamed from UtilityReference) as a subtype of File. UtilityInComponent denotes that the definition of a Utility has been encountered in a package within the component. A separate association denotes that a component merely invokes one or more Utility operations, which is required rendering the appropriate utility initialization for the component.
+replaced by UtilityInComponent (renamed from UtilityReference) as a subtype of File. UtilityInComponent denotes 
+that the definition of a Utility has been encountered in a package within the component. A separate association 
+denotes that a component merely invokes one or more Utility operations, which is required for rendering the appropriate 
+utility initialization for the component.
  
-As part of this work, an OAL body associated with a bridge operation is now translated (ref. https://support.onefact.net/issues/12236).
-
+As part of this work, an OAL body associated with a bridge operation is now translated (ref. <<dr-2>>).
 
 === 6 Work Required
 
