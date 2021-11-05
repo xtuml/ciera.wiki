@@ -1,0 +1,40 @@
+== Port Message parameters as key-value pairs.
+
+=== 1 Abstract
+
+At present, parameters of a serialized Port Message are passed in an array, thus requiring the recipient to be cognizant of ordering. Passing them as key-value pairs eliminates this requirement.
+This motivated in part by issue 12002 which requires serialization of instance data when parameters of type `inst_ref<>` are used.
+
+=== 2 Introduction and background
+
+Refer to <<dr-1>>
+
+=== 3 Requirements
+
+Add a string key to each parameter value.
+Both serialized and un-serialized messages must be supported.
+
+=== 4 Analysis
+
+Replacement of the JSONArray used in Message serialization with a JSONObject is straightforward except for one obstacle: currently, invocation of an interface signal passes only the parameter values to the instance of Message being created. It is proposed to define a 'packaging' class which can convey a name string along with a parameter values. Instances of this class will be passed to the Message class in lieu of the actual values passed at present. Message serialization will be modified to accept these packaged values. The 'deliver' method of Port will be modified to extract values by key rather than index.
+
+=== 5 Design
+
+At invocation of message send, it will be necessary to pass each parameter formal name along with the value. It is proposed to add a supporting `Msgparam` class which can package each parameter with a name. This class will carry the parameter name as a string data member and the parameter value as Java Object.
+The render method for Port Message will be modified to 'package' each parameter value with its name value before invoking the Port send method.
+If serialization is required, as it will be for issue 12002 for example, the JSONArray currently used will be replaced by a JSONObject holding serialized parameter data as key-value pairs.
+The render-deliver method for Port Message will be modified to generate value retrieval using the parameter formal name as a string key rather than by index.
+
+=== 6 Test Cases
+
+Develop test cases to validate both serialized and un-serialized message-passing.
+
+=== 9 User Documentation
+
+For deployments that are entirely Ciera-based, this change will be transparent.
+
+
+
+=== 11 Document References
+
+. [[dr-1]] https://support.onefact.net/issues/12287[Ciera: Replace positional Port Message parameters with key-value pair encoding]
