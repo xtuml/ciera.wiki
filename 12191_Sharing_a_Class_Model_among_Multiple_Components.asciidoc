@@ -163,8 +163,8 @@ No changes to the user documentation are required.
 
 === 9 Code Changes
 
-- fork/repository: your_fork/repo_name
-- branch: your_branch_name_here
+- https://github.com/johnrwolfe/ciera/
+- branch: 12191_Sharing_class_models_among_components
 
 ==== 9.1 Files changed due to metamodel update - no functional change:
 * tool-core/architecture/application/Application/Application.xtuml
