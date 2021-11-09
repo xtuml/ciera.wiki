@@ -14,19 +14,17 @@ Refer to <<dr-1>>
 
 === 3 Requirements
 
-Add a string key to each parameter value.
+Add a string key to each serialized parameter value.
 Both serialized and un-serialized messages must be supported.
 
 === 4 Analysis
 
-Replacement of the JSONArray used in Message serialization with a JSONObject is straightforward except for one obstacle: currently, invocation of an interface signal passes only the parameter values to the instance of Message being created. It is proposed to define a 'packaging' class which can convey a name string along with a parameter values. Instances of this class will be passed to the Message class in lieu of the actual values passed at present. Message serialization will be modified to accept these packaged values. The 'deliver' method of Port will be modified to extract values by key rather than index.
+Replacement of the JSONArray used in Message serialization with a JSONObject is straightforward. The Message class in runtime will be modified to provide a method for adding parameters as a key-value pair to messages requiring serialization. The render operation for such messages will be modified to invoke this method for each parameter. Message serialization will be modified to accept these packaged values. The 'deliver' method of Port will be modified to extract values by key rather than index.
 
 === 5 Design
 
-At invocation of message send, it will be necessary to pass each parameter formal name along with the value. It is proposed to add a supporting `Msgparam` class which can package each parameter with a name. This class will carry the parameter name as a string data member and the parameter value as Java Object.
-The render method for Port Message will be modified to 'package' each parameter value with its name value before invoking the Port send method.
-If serialization is required, as it will be for <<dr-2>> for example, the JSONArray currently used will be replaced by a JSONObject holding serialized parameter data as key-value pairs.
-The render-deliver method for Port Message will be modified to generate value retrieval using the parameter formal name as a string key rather than by index.
+The render operation for messages requiring serialization will be modified to generate invocation of a method to add a key-value pair to the message for each paramter.
+The render-deliver operation for Port Message will be modified to generate value retrieval using the parameter formal name as a string key rather than by index for serialized messages.
 
 === 6 Test Cases
 
