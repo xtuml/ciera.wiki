@@ -8,7 +8,7 @@ image::images/logo.png[Ciera]
   use Ciera.
 - Found a bug? See the https://support.onefact.net/projects/ciera/[Issue
   tracker].
-- The link:Engineering_Documentation[Engineering Documentation] has more
+- The https://github.com/xtuml/cieradoc/tree/master/doc[Engineering Documentation] has more
   technical topics about the development of the project.
 - See the latest runtime
   link:https://xtuml.github.io/cieradoc/apidocs/latest/runtime/[API docs].
@@ -38,23 +38,17 @@ your fork of the repository. Each commit message should begin with `job
 For small bug fixes, conversation in the issue tracker is sufficient. However,
 for more extensive changes and features, an engineering note should be created.
 
-To create a note in the wiki:
+To create a new engineering note:
 
-- Click "New Page".
-- Give your page name a title "<issue_number>_<title>".
-- Select "AsciiDoc" for edit mode
-  (https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/[AsciiDoc quick
-  reference]).
-- Copy the note template from
-  https://github.com/xtuml/ciera/wiki/template/_edit[here] into the content
-  box.
-- Fill out the template with relevant information.
-- In the edit message box add a commit message (e.g. "job #9999 added note for
-  feature A"), and click "Save Page"
-- Navigate to the "Engineering Documentation" wiki page (see sidebare or click
-  https://github.com/xtuml/ciera/wiki/Engineering_Documentation[here])
-- Edit this page by clicking "Edit". Add a line for your newly created note and
-  commit. Be sure to keep the notes numerically ordered by issue number.
+- Fork the https://github.com/xtuml/cieradoc[xtuml/cieradoc] repository.
+- In the `doc/` subdirectory, duplicate and rename `template.asciidoc` to
+  "<issue_number>_<title>.asciidoc"
+- Fill out the template with relevant information and commit the changes.
+- Submit a PR to the "xtuml/cieradoc" repository for review.
+
+Helpful page regarding AsciiDoc:
+(https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/[AsciiDoc quick
+reference]).
 
 ==== Submitting a pull request
 
