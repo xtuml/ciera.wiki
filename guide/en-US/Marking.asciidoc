@@ -205,48 +205,6 @@ for generated ports.
 WARNING: The marked base class must either be a fully qualified class name or it
 must be defined in the same package into which the port will be generated.
 
-=== Interface message serialization
-
-This mark specifies that Port message parameter data be transmitted as an array of 
-text string key-value pairs - which are readily interpreted by other than Ciera-generated code.
-
-Add the following to your `application.mark` file:
-
- <path>,Serialize,Interface,Serialize
- ex:
- Interfaces::Foo,Serialize,Interface,Serialize
-
-where `<path>` is the double colon delimited path to the interface (not
-including the project name).
-
-Add the following to your `features.mark` file:
-
-Interface,Serialize
-
-=== Message class generation
-
-This mark specifies that Java classes be generated for each Port message 
-associated with an Interface definition. These may be useful in communicating 
-with non-Ciera components.
-
-Add the following to your `application.mark` file:
-
- <path>,GenerateMessageClasses,Interface,<interface>
- ex:
-*,GenerateMessageClasses,Interface,ITimeControl
-
-where `<path>` is the double colon delimited path to the interface (not
-including the project name).
-
-Add the following to your `features.mark` file:
-
-Interface,GenerateMessageClasses
-
-The message classes will be placed in a package directly under `interfaces`, 
-named with the interface name in lower case.
-ex:
-interfaces.timecontrol
-
 === Other marks
 
 Marks specifically related to instance loading, templating, and experimental
