@@ -242,6 +242,11 @@ Add the following to your `features.mark` file:
 
 Interface,GenerateMessageClasses
 
+The message classes will be placed in a package directly under `interfaces`, 
+named with the interface name in lower case.
+ex:
+interfaces.timecontrol
+
 === Other marks
 
 Marks specifically related to instance loading, templating, and experimental
