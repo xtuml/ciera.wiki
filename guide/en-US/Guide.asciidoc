@@ -74,18 +74,18 @@ bug fixes)
 may not be re-released without incrementing the version, but snapshot versions
 may change, so use caution.
 
-include::Jump_Start.asciidoc[Jump Start]
+include::../Jump_Start[]
 
-include::Features.asciidoc[Features]
+include::../Features[]
 
-include::Restrictions_Limitations.asciidoc[Restrictions/Limitations]
+include::../Restrictions_Limitations[]
 
-include::Marking.asciidoc[Marking]
+include::../Marking[]
 
-include::Build.asciidoc[Build]
+include::../Build[]
 
-include::Persistence.asciidoc[Persistence]
+include::../Persistence[]
 
-include::Templating.asciidoc[Templating]
+include::../Templating[]
 
-include::Experimental.asciidoc[Experimental Features]
+include::../Experimental[]
